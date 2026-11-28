@@ -1,0 +1,903 @@
+/* =========================================================
+   KELOLA MENU F&B
+   Main Content Only (IB Gaming Admin)
+========================================================= */
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.kelola-menu-content {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 28px 34px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.kelola-menu-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.kelola-menu-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.kelola-menu-title-icon {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.kelola-menu-title-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.kelola-menu-title-text h1 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.kelola-menu-title-text p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--text-muted);
+}
+
+
+/* =========================================================
+   TAMBAH MENU BUTTON
+========================================================= */
+
+.btn-tambah-menu {
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 0 18px;
+    background: #B58A4A;
+    border-radius: 8px;
+
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn-tambah-menu img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+}
+
+.btn-tambah-menu:hover {
+    background: #98703B;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   MAIN CARD
+========================================================= */
+
+.kelola-menu-card {
+    width: 100%;
+    background: #FBF8F4;
+    border: 1px solid #E8DDD3;
+    border-radius: 16px;
+    padding: 20px 22px 22px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   MENU TABS
+========================================================= */
+
+.kelola-menu-tabs {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    min-height: 44px;
+    padding-left: 2px;
+    margin-bottom: 16px;
+    overflow: visible;
+}
+
+.kelola-menu-tab {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 40px;
+    padding: 0 4px;
+    box-sizing: border-box;
+
+    border: none;
+    background: transparent;
+
+    color: #29231F;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.kelola-menu-tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: transparent;
+    transition: background-color 0.2s ease;
+}
+
+.kelola-menu-tab:hover {
+    color: #98703B;
+}
+
+.kelola-menu-tab.active {
+    color: #B58A4A;
+    font-weight: 600;
+}
+
+.kelola-menu-tab.active::after {
+    background: #B58A4A;
+}
+
+/* BADGE JUMLAH TAB */
+
+.kelola-menu-tab-count {
+    min-width: 24px;
+    height: 22px;
+    padding: 0 7px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.kelola-menu-tab-count.count-all {
+    background: #F3E8DF;
+    color: #98703B;
+}
+
+.kelola-menu-tab-count.count-food {
+    background: #FFF0C7;
+    color: #9A6700;
+}
+
+.kelola-menu-tab-count.count-drink {
+    background: #DCEBFF;
+    color: #3B6EA8;
+}
+
+
+/* =========================================================
+   FILTER ROW (SEARCH + DROPDOWN + TOTAL MENU)
+========================================================= */
+
+.kelola-menu-filter-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px 180px;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+/* SEARCH */
+
+.kelola-menu-search-wrapper {
+    width: 100%;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0 14px;
+    background: #FFFEFC;
+    border: 1px solid #E6DCCF;
+    border-radius: 8px;
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kelola-menu-search-wrapper:focus-within {
+    border-color: #B99053;
+    box-shadow: 0 0 0 2px rgba(185, 144, 83, 0.12);
+}
+
+.kelola-menu-search-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%)
+            invert(57%)
+            sepia(24%)
+            saturate(850%)
+            hue-rotate(356deg)
+            brightness(88%)
+            contrast(90%);
+}
+
+.kelola-menu-search {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-primary);
+}
+
+.kelola-menu-search::placeholder {
+    color: #A69E93;
+}
+
+/* DROPDOWN KATEGORI */
+
+.kelola-menu-category-wrapper {
+    position: relative;
+    width: 100%;
+    height: 44px;
+}
+
+.kelola-menu-category,
+.menu-category-select {
+    width: 100%;
+    height: 44px;
+    padding: 0 36px 0 14px;
+
+    background: #FFFFFF;
+    border: 1px solid #E6DCCF;
+    border-radius: 8px;
+    box-sizing: border-box;
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    color: #29231F;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    outline: none;
+    cursor: pointer;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kelola-menu-category:hover,
+.menu-category-select:hover {
+    border-color: #B99053;
+}
+
+.kelola-menu-category:focus,
+.menu-category-select:focus {
+    border-color: #B99053;
+    box-shadow: 0 0 0 2px rgba(185, 144, 83, 0.12);
+}
+
+.kelola-menu-category-arrow {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 11px;
+    height: 11px;
+    object-fit: contain;
+    pointer-events: none;
+
+    filter: brightness(0) saturate(100%)
+            invert(57%)
+            sepia(24%)
+            saturate(850%)
+            hue-rotate(356deg)
+            brightness(88%)
+            contrast(90%);
+}
+
+/* TOTAL MENU */
+
+.kelola-menu-total {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+
+    background: #FFFEFC;
+    border: 1px solid #E6DCCF;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.kelola-menu-total-icon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFF5EB;
+    border-radius: 7px;
+    flex-shrink: 0;
+}
+
+.kelola-menu-total-icon img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+.kelola-menu-total-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.kelola-menu-total-text span {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #857D74;
+}
+
+.kelola-menu-total-text strong {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #29231F;
+}
+
+
+/* =========================================================
+   TABLE WRAPPER & TABLE
+========================================================= */
+
+.kelola-menu-table-wrapper {
+    width: 100%;
+    background: #FFFEFC;
+    border: 1px solid #E8DDD3;
+    border-radius: 16px;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+.kelola-menu-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-family: var(--font-body);
+    color: #29231F;
+}
+
+/* TABLE HEADER */
+
+.kelola-menu-table thead {
+    background: #FBF5EF;
+}
+
+.kelola-menu-table thead tr {
+    height: 48px;
+}
+
+.kelola-menu-table th {
+    padding: 0 14px;
+    border-bottom: 1px solid #E8DDD3;
+
+    color: #5C544D;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* TABLE BODY */
+
+.kelola-menu-table tbody {
+    background: #FFFEFC;
+}
+
+.kelola-menu-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.kelola-menu-table tbody tr:hover {
+    background: #FCF8F2;
+}
+
+.kelola-menu-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #EEE6DB;
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.kelola-menu-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* COLUMN WIDTH */
+
+.kelola-menu-table .col-no {
+    width: 7%;
+}
+
+.kelola-menu-table .col-image {
+    width: 13%;
+}
+
+.kelola-menu-table .col-name {
+    width: 24%;
+}
+
+.kelola-menu-table .col-category {
+    width: 15%;
+}
+
+.kelola-menu-table .col-price {
+    width: 15%;
+}
+
+.kelola-menu-table .col-stock {
+    width: 11%;
+}
+
+.kelola-menu-table .col-action {
+    width: 15%;
+}
+
+
+/* =========================================================
+   MENU IMAGE (56px x 56px, object-fit: cover)
+========================================================= */
+
+.menu-image-wrapper {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #FBF8F4;
+    border: 1px solid #EFE7DC;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.menu-image {
+    width: 56px;
+    height: 56px;
+    display: block;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+
+/* =========================================================
+   MENU NAME, CATEGORY & STOCK
+========================================================= */
+
+.menu-name {
+    font-size: 14px;
+    font-weight: 600 !important;
+    color: #29231F;
+}
+
+.menu-category {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 78px;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 6px;
+
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+.category-food {
+    background: #FFF0C7;
+    color: #9A6700;
+}
+
+.category-drink {
+    background: #DCEBFF;
+    color: #3B6EA8;
+}
+
+.menu-stock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 40px;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 6px;
+
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+.stock-available {
+    background: #D6F5DD;
+    color: #248A43;
+}
+
+.stock-empty {
+    background: #FBE1E1;
+    color: #B91C1C;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS (EDIT & HAPUS — 36px x 36px)
+========================================================= */
+
+.menu-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.menu-action-edit,
+.menu-action-delete {
+    width: 36px;
+    height: 36px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.menu-action-edit {
+    background: #FFF9F0;
+    border: 1px solid #C8A165;
+}
+
+.menu-action-edit img {
+    width: 18px;
+    height: 18px;
+    display: block;
+    object-fit: contain;
+}
+
+.menu-action-edit:hover {
+    background: #F7EBDA;
+    transform: translateY(-1px);
+}
+
+.menu-action-delete {
+    background: #FEE2E2;
+    border: 1px solid #F6CACA;
+}
+
+.menu-action-delete img {
+    width: 18px;
+    height: 18px;
+    display: block;
+    object-fit: contain;
+    filter:
+        brightness(0)
+        saturate(100%)
+        invert(18%)
+        sepia(93%)
+        saturate(2785%)
+        hue-rotate(346deg)
+        brightness(85%)
+        contrast(98%);
+}
+
+.menu-action-delete:hover {
+    background: #FBCACA;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   EMPTY STATE ROW
+========================================================= */
+
+.kelola-menu-table tbody tr.kelola-menu-empty-row:hover {
+    background: transparent;
+}
+
+.kelola-menu-table tbody tr.kelola-menu-empty-row td {
+    width: auto;
+    padding: 40px 16px;
+    text-align: center;
+    color: #857D74;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.kelola-menu-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 14px 16px;
+    border-top: 1px solid #EEE6DB;
+}
+
+.pagination-button {
+    width: 32px;
+    height: 32px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    background: #FFFEFC;
+    border: 1px solid #B58A4A;
+    border-radius: 6px;
+
+    color: #B58A4A;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+
+    cursor: pointer;
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.pagination-button:hover:not(:disabled) {
+    background: #FFF5EB;
+}
+
+.pagination-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-prev img,
+.pagination-next img {
+    width: 11px;
+    height: 11px;
+    display: block;
+    object-fit: contain;
+    filter:
+        brightness(0)
+        saturate(100%)
+        invert(58%)
+        sepia(26%)
+        saturate(790%)
+        hue-rotate(358deg)
+        brightness(88%)
+        contrast(88%);
+}
+
+.pagination-prev img {
+    transform: rotate(90deg);
+}
+
+.pagination-next img {
+    transform: rotate(-90deg);
+}
+
+.pagination-number.active {
+    background: #B58A4A;
+    border-color: #B58A4A;
+    color: #FFFFFF;
+}
+
+.pagination-number.active:hover {
+    background: #98703B;
+    border-color: #98703B;
+}
+
+
+/* =========================================================
+   FOCUS & RESPONSIVE
+========================================================= */
+
+.kelola-menu-tab:focus-visible,
+.btn-tambah-menu:focus-visible,
+.kelola-menu-category:focus-visible,
+.pagination-button:focus-visible,
+.menu-action-edit:focus-visible,
+.menu-action-delete:focus-visible {
+    outline: 2px solid #B58A4A;
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+
+    .kelola-menu-filter-row {
+        grid-template-columns: minmax(0, 1fr) 190px;
+    }
+
+    .kelola-menu-total {
+        grid-column: span 2;
+        justify-content: flex-start;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .kelola-menu-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .btn-tambah-menu {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    .kelola-menu-tabs {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .kelola-menu-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .kelola-menu-tab {
+        flex-shrink: 0;
+        min-height: 40px;
+        white-space: nowrap;
+    }
+
+    .kelola-menu-filter-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .kelola-menu-category {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .kelola-menu-total {
+        grid-column: auto;
+        justify-content: flex-start;
+    }
+
+    .kelola-menu-table-wrapper {
+        padding: 12px;
+        overflow-x: visible;
+    }
+
+    .kelola-menu-table tbody tr {
+        height: auto !important;
+    }
+
+    .menu-action-edit,
+    .menu-action-delete {
+        width: 40px;
+        height: 40px;
+    }
+
+    .kelola-menu-pagination {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .pagination-button {
+        min-width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .kelola-menu-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .kelola-menu-filter-row {
+        grid-template-columns: 1fr;
+    }
+
+    .kelola-menu-total {
+        grid-column: auto;
+    }
+
+}

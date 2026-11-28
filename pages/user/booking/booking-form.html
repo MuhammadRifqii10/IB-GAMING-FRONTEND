@@ -777,14 +777,38 @@
                         </label>
 
 
-                        <div class="form-input-wrapper">
+                        <div class="form-input-wrapper custom-picker-wrapper" data-picker="pickupDate">
 
                             <input
-                                type="date"
+                                type="text"
                                 id="pickupDate"
                                 name="pickupDate"
+                                class="custom-picker-input"
+                                placeholder="dd/mm/yyyy"
+                                readonly
+                                autocomplete="off"
                                 required
                             >
+
+                            <button
+                                type="button"
+                                class="custom-picker-trigger"
+                                aria-label="Pilih tanggal pengambilan"
+                            >
+                                <img
+                                    src="../../../assets/Icon/Calendar.svg"
+                                    alt=""
+                                    aria-hidden="true"
+                                >
+                            </button>
+
+                            <div
+                                class="custom-calendar-dropdown"
+                                id="pickupDateDropdown"
+                                role="dialog"
+                                aria-label="Kalender tanggal pengambilan"
+                                hidden
+                            ></div>
 
                         </div>
 
@@ -796,10 +820,6 @@
                          JAM PENGAMBILAN
                     ================================================== -->
 
-                   <!-- =================================================
-     JAM PENGAMBILAN
-================================================== -->
-
                     <div class="booking-form-group">
 
                         <label
@@ -809,14 +829,38 @@
                             Jam Pengambilan
                         </label>
 
-                        <div class="form-input-wrapper">
+                        <div class="form-input-wrapper custom-picker-wrapper" data-picker="pickupTime">
 
                             <input
-                                type="time"
+                                type="text"
                                 id="pickupTime"
                                 name="pickupTime"
+                                class="custom-picker-input"
+                                placeholder="Pilih jam pengambilan"
+                                readonly
+                                autocomplete="off"
                                 required
                             >
+
+                            <button
+                                type="button"
+                                class="custom-picker-trigger"
+                                aria-label="Pilih jam pengambilan"
+                            >
+                                <img
+                                    src="../../../assets/Icon/Timer.svg"
+                                    alt=""
+                                    aria-hidden="true"
+                                >
+                            </button>
+
+                            <div
+                                class="custom-time-dropdown"
+                                id="pickupTimeDropdown"
+                                role="dialog"
+                                aria-label="Pilihan jam pengambilan"
+                                hidden
+                            ></div>
 
                         </div>
 
@@ -838,16 +882,47 @@
                         </label>
 
 
-                        <div class="form-input-wrapper">
+                        <div class="form-input-wrapper custom-picker-wrapper" data-picker="returnDate">
 
                             <input
-                                type="date"
+                                type="text"
                                 id="returnDate"
                                 name="returnDate"
+                                class="custom-picker-input"
+                                placeholder="dd/mm/yyyy"
+                                readonly
+                                autocomplete="off"
                                 required
                             >
 
+                            <button
+                                type="button"
+                                class="custom-picker-trigger"
+                                aria-label="Pilih tanggal pengembalian"
+                            >
+                                <img
+                                    src="../../../assets/Icon/Calendar.svg"
+                                    alt=""
+                                    aria-hidden="true"
+                                >
+                            </button>
+
+                            <div
+                                class="custom-calendar-dropdown"
+                                id="returnDateDropdown"
+                                role="dialog"
+                                aria-label="Kalender tanggal pengembalian"
+                                hidden
+                            ></div>
+
                         </div>
+
+                        <p
+                            class="booking-validation-message"
+                            id="bookingDateError"
+                            role="alert"
+                            hidden
+                        ></p>
 
                     </div>
 

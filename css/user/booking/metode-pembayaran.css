@@ -170,11 +170,11 @@
 
     display: grid;
 
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) 360px;
 
     align-items: start;
 
-    gap: 24px;
+    gap: 28px;
 
     box-sizing: border-box;
 }
@@ -256,22 +256,22 @@
     color: #29231f;
 
     font-family: var(--font-body);
-    font-size: 17px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 700;
 
     line-height: 1.3;
 }
 
 .payment-card-heading p {
-    margin: 2px 0 0;
+    margin: 3px 0 0;
 
-    color: #a69e93;
+    color: #8b8175;
 
     font-family: var(--font-body);
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 400;
 
-    line-height: 1.4;
+    line-height: 1.45;
 }
 
 
@@ -286,12 +286,12 @@
 
     margin-top: 16px;
 
-    padding: 15px 16px;
+    padding: 18px 20px;
 
-    border: 1px solid #dfc9a9;
+    border: 1.5px solid #e3d3bc;
     border-radius: 12px;
 
-    background: #fffdfa;
+    background: #fffefa;
 
     box-sizing: border-box;
 
@@ -299,11 +299,20 @@
 
     transition:
         border-color 0.2s ease,
-        background-color 0.2s ease;
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .payment-option:hover {
     border-color: #c8a36d;
+    background: #fdf9f3;
+}
+
+.payment-option.is-selected,
+.payment-option:has(input[type="radio"]:checked) {
+    border-color: #b58a4a;
+    background: #fcf6ec;
+    box-shadow: 0 4px 14px rgba(181, 138, 74, 0.14);
 }
 
 
@@ -317,7 +326,7 @@
     display: flex;
     align-items: flex-start;
 
-    gap: 10px;
+    gap: 12px;
 
     box-sizing: border-box;
 }
@@ -328,12 +337,12 @@
 ========================================================= */
 
 .payment-option-header input[type="radio"] {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
 
     flex-shrink: 0;
 
-    margin: 2px 0 0;
+    margin: 3px 0 0;
 
     accent-color: #b58a4a;
 
@@ -346,23 +355,33 @@
 ========================================================= */
 
 .payment-option-icon {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
+    
 
     flex-shrink: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-top: 1px;
+    color: #8b8175;
 }
 
 .payment-option-icon img {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
 
     display: block;
 
     object-fit: contain;
+
+     filter: brightness(0) saturate(100%)
+            invert(58%) sepia(25%)
+            saturate(800%)
+            hue-rotate(355deg)
+            brightness(88%)
+            contrast(90%);
 }
 
 
@@ -376,29 +395,29 @@
     display: flex;
     flex-direction: column;
 
-    gap: 1px;
+    gap: 3px;
 }
 
 .payment-option-text strong {
     color: #29231f;
 
     font-family: var(--font-body);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
 
-    line-height: 1.3;
+    line-height: 1.35;
 }
 
 .payment-option-text span {
-    margin-top: 1px;
+    margin-top: 0;
 
-    color: #857d74;
+    color: #7a7066;
 
     font-family: var(--font-body);
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 400;
 
-    line-height: 1.4;
+    line-height: 1.45;
 }
 
 
@@ -407,22 +426,22 @@
 ========================================================= */
 
 .qris-payment-detail {
-    width: calc(100% - 21px);
+    width: calc(100% - 28px);
 
-    min-height: 118px;
+    min-height: 124px;
 
     display: flex;
     align-items: center;
 
-    gap: 14px;
+    gap: 16px;
 
-    margin: 12px 0 0 21px;
+    margin: 14px 0 0 28px;
 
-    padding: 8px;
+    padding: 12px 14px;
 
-    border-radius: 6px;
+    border-radius: 8px;
 
-    background: #bd9658;
+    background: #b58a4a;
 
     box-sizing: border-box;
 }
@@ -444,7 +463,7 @@
 
     padding: 6px;
 
-    border-radius: 5px;
+    border-radius: 6px;
 
     background: #ffffff;
 
@@ -477,24 +496,24 @@
     color: #ffffff;
 
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
 
     line-height: 1.4;
 }
 
 .qris-instruction p {
-    max-width: 300px;
+    max-width: 360px;
 
-    margin: 3px 0 0;
+    margin: 5px 0 0;
 
-    color: #ffffff;
+    color: rgba(255, 255, 255, 0.94);
 
     font-family: var(--font-body);
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 400;
 
-    line-height: 1.45;
+    line-height: 1.5;
 }
 
 
@@ -503,31 +522,31 @@
 ========================================================= */
 
 .cash-payment-detail {
-    width: calc(100% - 21px);
+    width: calc(100% - 28px);
 
-    margin: 12px 0 0 21px;
+    margin: 14px 0 0 28px;
 }
 
 .cash-note {
-    min-height: 32px;
+    min-height: 40px;
 
     display: flex;
     align-items: center;
 
-    gap: 9px;
+    gap: 10px;
 
-    padding: 7px 10px;
+    padding: 10px 14px;
 
-    border-radius: 6px;
+    border-radius: 8px;
 
-    background: #bd9658;
+    background: #b58a4a;
 
     box-sizing: border-box;
 }
 
 .cash-note img {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
 
     flex-shrink: 0;
 
@@ -542,10 +561,68 @@
     color: #ffffff;
 
     font-family: var(--font-body);
-    font-size: 8px;
-    font-weight: 400;
+    font-size: 12px;
+    font-weight: 500;
 
-    line-height: 1.4;
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   BACK ACTION BUTTON
+========================================================= */
+
+.payment-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #ede2d4;
+}
+
+.payment-back-button {
+    min-width: 148px;
+    height: 48px;
+    padding: 0 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1.5px solid #c9a774;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #9e7337;
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.payment-back-button:hover {
+    background: #f8f0e4;
+    border-color: #b58a4a;
+    color: #825d29;
+}
+
+.payment-back-button:active {
+    transform: scale(0.98);
+}
+
+.payment-back-arrow {
+    font-size: 16px;
+    line-height: 1;
 }
 
 
@@ -565,12 +642,14 @@
 .payment-summary-card {
     width: 100%;
 
-    padding: 14px 16px 13px;
+    padding: 20px 22px 22px;
 
     background: #fffefa;
 
     border: 1px solid #dcc9af;
-    border-radius: 10px;
+    border-radius: 14px;
+
+    box-shadow: 0 4px 16px rgba(41, 35, 31, 0.04);
 
     box-sizing: border-box;
 }
@@ -585,9 +664,9 @@
     align-items: center;
     justify-content: space-between;
 
-    gap: 10px;
+    gap: 12px;
 
-    padding-bottom: 10px;
+    padding-bottom: 14px;
 
     border-bottom: 1px solid #e5dcd0;
 }
@@ -595,15 +674,16 @@
 .payment-summary-label {
     display: block;
 
-    margin-bottom: 1px;
+    margin-bottom: 3px;
 
     color: #b58a4a;
 
     font-family: var(--font-body);
-    font-size: 6px;
-    font-weight: 600;
+    font-size: 10px;
+    font-weight: 700;
 
-    letter-spacing: 1.2px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
 }
 
 .payment-summary-header h2 {
@@ -612,15 +692,15 @@
     color: #29231f;
 
     font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 700;
 
     line-height: 1.3;
 }
 
 .payment-summary-header > img {
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
 
     display: block;
 
@@ -1006,7 +1086,7 @@
 
 .booking-summary-list {
     width: 100%;
-    margin-top: 0;
+    margin-top: 4px;
 }
 
 
@@ -1019,17 +1099,18 @@
     align-items: center;
 
     width: 100%;
-    min-height: 125px;
+    min-height: 82px;
 
     padding: 12px 0;
 
-    border-bottom: 1px solid #c99758;
+    border-bottom: 1px solid #e7dac7;
+    box-sizing: border-box;
 }
 
 
 .booking-summary-product-image {
-    width: 105px;
-    height: 90px;
+    width: 72px;
+    height: 62px;
 
     flex-shrink: 0;
 
@@ -1037,7 +1118,12 @@
     align-items: center;
     justify-content: center;
 
-    margin-right: 15px;
+    margin-right: 14px;
+    padding: 6px;
+
+    border-radius: 8px;
+    background: #f8f2e9;
+    box-sizing: border-box;
 }
 
 
@@ -1059,13 +1145,22 @@
 }
 
 
-.booking-summary-product-name {
-    margin: 0;
+.booking-summary-product-label {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    color: #8b8175;
+    line-height: 1.3;
+}
 
-    color: #171717;
+
+.booking-summary-product-name {
+    margin: 2px 0 0;
+
+    color: #1f1a17;
 
     font-family: var(--font-body);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
 
     line-height: 1.3;
@@ -1073,15 +1168,15 @@
 
 
 .booking-summary-product-price {
-    margin-top: 5px;
+    margin-top: 3px;
 
     color: #b58a4a;
 
     font-family: var(--font-body);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
 
-    line-height: 1.4;
+    line-height: 1.35;
 }
 
 
@@ -1092,7 +1187,7 @@
 .booking-summary-schedule {
     width: 100%;
 
-    padding: 12px 0;
+    padding: 12px 0 6px;
 
     border-bottom: 0;
 }
@@ -1104,21 +1199,22 @@
     grid-template-columns: 1fr auto;
 
     align-items: center;
+    gap: 12px;
 
     width: 100%;
 
-    padding: 4px 0;
+    padding: 5px 0;
 }
 
 
 .booking-summary-schedule-label {
-    color: #29231f;
+    color: #6e655c;
 
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: 12.5px;
     font-weight: 400;
 
-    line-height: 1.5;
+    line-height: 1.45;
 }
 
 
@@ -1126,12 +1222,47 @@
     color: #29231f;
 
     font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 400;
+    font-size: 12.5px;
+    font-weight: 600;
 
-    line-height: 1.5;
+    line-height: 1.45;
 
     text-align: right;
+}
+
+
+/* =========================================================
+   ERROR & VALIDATION STATE
+========================================================= */
+
+.payment-summary-error {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #e7c2ba;
+    background: #fdf2f0;
+}
+
+.payment-summary-error-text {
+    margin: 0;
+    color: #a93b2d;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.payment-validation-message {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #e7c2ba;
+    background: #fdf2f0;
+    color: #a93b2d;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.45;
 }
 
 
@@ -1146,29 +1277,30 @@
     align-items: center;
     justify-content: space-between;
 
-    margin-top: 10px;
-    padding: 12px 15px;
+    margin-top: 14px;
+    padding: 14px 16px;
 
-    border-radius: 6px;
+    border-radius: 10px;
 
-    background: #eadfd4;
+    background: #efe4d6;
+    box-sizing: border-box;
 }
 
 
 .booking-summary-total-label {
-    color: #171717;
+    color: #29231f;
 
     font-family: var(--font-body);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
 }
 
 
 .booking-summary-total-value {
-    color: #171717;
+    color: #966a2c;
 
     font-family: var(--font-body);
-    font-size: 16px;
+    font-size: 19px;
     font-weight: 700;
 }
 
@@ -1179,30 +1311,58 @@
 
 .confirm-payment-button {
     width: 100%;
-    height: 44px;
+    height: 48px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    margin-top: 14px;
+    margin-top: 16px;
 
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
 
     background: #b58a4a;
     color: #ffffff;
 
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
 
     cursor: pointer;
 
-    transition: background 0.2s ease;
+    transition:
+        background-color 0.2s ease,
+        transform 0.15s ease;
 }
 
 
 .confirm-payment-button:hover {
     background: #98703b;
+}
+
+.confirm-payment-button:active {
+    transform: scale(0.985);
+}
+
+.confirm-payment-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+    .qris-payment-detail,
+    .cash-payment-detail {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .qris-payment-detail {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .payment-back-button {
+        width: 100%;
+    }
 }

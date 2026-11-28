@@ -182,9 +182,23 @@ p {
 
 @media (max-width: 768px) {
 
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body.mobile-drawer-open {
+        overflow: hidden;
+    }
+
     .container {
-        padding-left: 18px;
-        padding-right: 18px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    img {
+        max-width: 100%;
     }
 
 }
