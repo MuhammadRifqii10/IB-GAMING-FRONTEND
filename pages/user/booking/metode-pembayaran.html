@@ -505,6 +505,15 @@
 
                 </label>
 
+                <div class="payment-card-actions">
+                    <button
+                        type="button"
+                        class="payment-back-button"
+                        id="backToBookingButton"
+                    >
+                        <span>Kembali</span>
+                    </button>
+                </div>
 
             </div>
 
@@ -546,6 +555,19 @@
         ></div>
 
 
+        <!-- EMPTY / ERROR STATE -->
+        <div
+            class="payment-summary-error"
+            id="paymentSummaryError"
+            role="alert"
+            hidden
+        >
+            <p class="payment-summary-error-text">
+                Data booking tidak ditemukan. Silakan kembali ke halaman booking.
+            </p>
+        </div>
+
+
         <!-- TOTAL -->
         <div class="booking-summary-total">
 
@@ -557,10 +579,19 @@
                 class="booking-summary-total-value"
                 id="paymentSummarySubtotal"
             >
-                Rp 0
+                -
             </strong>
 
         </div>
+
+
+        <!-- VALIDATION MESSAGE -->
+        <p
+            class="payment-validation-message"
+            id="paymentErrorMessage"
+            role="alert"
+            hidden
+        ></p>
 
 
         <!-- BUTTON -->

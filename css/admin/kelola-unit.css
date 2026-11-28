@@ -565,3 +565,42 @@
 
     outline: none;
 }
+
+/* =========================================================
+   MOBILE RESPONSIVE (<= 768px) — DESKTOP SAFE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .kelola-unit-header,
+    .unit-panel-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .unit-add-button,
+    .btn-tambah-unit {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    .unit-grid,
+    .kelola-unit-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+    }
+
+    .unit-card-actions {
+        width: auto;
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .unit-edit-button,
+    .unit-delete-button {
+        min-width: 78px;
+        height: 40px;
+    }
+}

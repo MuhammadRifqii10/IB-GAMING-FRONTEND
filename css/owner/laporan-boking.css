@@ -1,8 +1,10 @@
 /* =========================================================
-   DASHBOARD OWNER - IB GAMING (UNIFIED RESPONSIVE CSS)
+   DASHBOARD OWNER - UNIFIED FULL RESPONSIVE CSS
+   Mendukung: Sewa PS, Laporan F&B, dan Laporan Booking
    File: css/dashboard/owner.css
 ========================================================= */
 
+/* ----------------- VARIABEL WARNA & TEMA ----------------- */
 :root {
     --bg-page: #fbf7ee;
     --bg-sidebar: #f6efe2;
@@ -14,7 +16,7 @@
     --gold-box: #f4ecdf;
     --border-light: #eee5d8;
     
-    /* Palet Warna Bar Chart */
+    /* Warna Tiang Grafik */
     --color-bar-1: #d8cebe;
     --color-bar-2: #cbb07a;
     --color-bar-3: #c29548;
@@ -27,7 +29,7 @@
     --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ----------------- Reset Dasar ----------------- */
+/* ----------------- RESET DASAR ----------------- */
 *, *::before, *::after {
     margin: 0;
     padding: 0;
@@ -60,7 +62,7 @@ img, svg {
 }
 
 /* =========================================================
-   1. SIDEBAR (DESKTOP DEFAULT)
+   1. SIDEBAR NAVIGASI
 ========================================================= */
 .sidebar {
     width: var(--sidebar-width);
@@ -185,6 +187,7 @@ img, svg {
 
 .logout-link:hover {
     background-color: rgba(179, 136, 86, 0.08);
+    color: var(--gold-hover);
 }
 
 .logout-icon {
@@ -192,6 +195,7 @@ img, svg {
     height: 18px;
 }
 
+/* Sidebar Overlay di Mobile */
 .sidebar-overlay {
     display: none;
     position: fixed;
@@ -353,13 +357,19 @@ img, svg {
 }
 
 /* =========================================================
-   4. KARTU KPI STATISTIK
+   4. KARTU METRIK KPI (3 ATAU 4 KOLOM)
 ========================================================= */
 .summary-cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
     width: 100%;
+}
+
+/* Penyesuaian Khusus Laporan Booking (4 Kolom) */
+.summary-cards.booking-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
 }
 
 .stat-card {
@@ -389,6 +399,20 @@ img, svg {
     width: 22px;
     height: 22px;
     object-fit: contain;
+}
+
+/* Ikon Bulat Outline Khusus Booking Disetujui/Ditolak */
+.stat-icon-box.border-icon-success,
+.stat-icon-box.border-icon-danger {
+    background-color: transparent;
+    border: 2px solid var(--gold-main);
+    border-radius: 50%;
+}
+
+.stat-icon-box .symbol-icon {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold-main);
 }
 
 .stat-meta {
@@ -526,17 +550,23 @@ img, svg {
     filter: brightness(0.96);
 }
 
-/* Tinggi Bar untuk Laporan Sewa PS */
+/* Ketinggian Bar Laporan Sewa PS */
 .bar-1 { height: 90px; background-color: var(--color-bar-1); }
 .bar-2 { height: 130px; background-color: var(--color-bar-2); }
 .bar-3 { height: 165px; background-color: var(--color-bar-3); }
 .bar-4 { height: 120px; background-color: var(--color-bar-4); }
 
-/* Tinggi Bar untuk Laporan F&B Sesuai Desain */
+/* Ketinggian Bar Laporan F&B */
 .bar-fnb-1 { height: 100px; background-color: var(--color-bar-1); }
 .bar-fnb-2 { height: 125px; background-color: var(--color-bar-2); }
 .bar-fnb-3 { height: 155px; background-color: var(--color-bar-3); }
 .bar-fnb-4 { height: 70px; background-color: var(--color-bar-4); }
+
+/* Ketinggian Bar Laporan Booking */
+.bar-booking-1 { height: 95px; background-color: var(--color-bar-1); }
+.bar-booking-2 { height: 125px; background-color: var(--color-bar-2); }
+.bar-booking-3 { height: 155px; background-color: var(--color-bar-3); }
+.bar-booking-4 { height: 105px; background-color: var(--color-bar-4); }
 
 .bar-date {
     font-size: 0.75rem;
@@ -658,6 +688,11 @@ img, svg {
     .footer-badges { margin: 0 2.2rem 2rem 2.2rem; }
     .stat-number { font-size: 1.2rem; }
     .stat-card { padding: 1.2rem; gap: 0.85rem; }
+    
+    .summary-cards.booking-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.1rem;
+    }
 }
 
 @media (max-width: 992px) {
@@ -690,7 +725,13 @@ img, svg {
     .banner-icon img { width: 20px; height: 20px; }
     .banner-info h1 { font-size: 1.45rem; }
     .banner-info p { font-size: 0.75rem; }
-    .summary-cards { grid-template-columns: 1fr; gap: 0.85rem; }
+    
+    .summary-cards,
+    .summary-cards.booking-grid { 
+        grid-template-columns: 1fr; 
+        gap: 0.85rem; 
+    }
+    
     .stat-card { padding: 1.2rem 1.3rem; }
     .stat-number { font-size: 1.3rem; }
     .content-box { padding: 1.4rem 1.1rem; border-radius: 16px; }
@@ -700,46 +741,138 @@ img, svg {
     .footer-badges { margin: 0 1rem 1.8rem 1rem; grid-template-columns: 1fr; gap: 1.1rem; }
 }
 /* =========================================================
-   TAMBAHAN KHUSUS LAPORAN BOOKING (4 KARTU METRIK)
+   MOBILE ENHANCEMENTS (<= 768px) — DESKTOP SAFE
 ========================================================= */
 
-/* Grid 4 Kolom di Desktop */
-.summary-cards.booking-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.25rem;
-}
+@media (max-width: 768px) {
+    html,
+    body,
+    .dashboard-layout,
+    .main-wrapper {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
 
-/* Icon Lingkaran Check (Setuju) & Times (Tolak) */
-.stat-icon-box.border-icon-success,
-.stat-icon-box.border-icon-danger {
-    background-color: transparent;
-    border: 2px solid var(--gold-main);
-    border-radius: 50%;
-}
+    .btn-hamburger,
+    .btn-notif,
+    .btn-close-sidebar {
+        min-width: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
 
-.stat-icon-box .symbol-icon {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--gold-main);
-}
+    .btn-pdf-export,
+    .box-select select {
+        min-height: 42px;
+    }
 
-/* Tinggi Batang Grafik Laporan Booking */
-.bar-booking-1 { height: 95px; background-color: var(--color-bar-1); }
-.bar-booking-2 { height: 125px; background-color: var(--color-bar-2); }
-.bar-booking-3 { height: 155px; background-color: var(--color-bar-3); }
-.bar-booking-4 { height: 105px; background-color: var(--color-bar-4); }
+    .chart-box,
+    .chart-container,
+    .chart-area {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
 
-/* Responsif Khusus 4 Kartu Booking */
-@media (max-width: 1200px) {
-    .summary-cards.booking-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.1rem;
+    .table-scroll {
+        overflow-x: visible;
+    }
+
+    .report-table.owner-responsive-table {
+        width: 100%;
+        min-width: 0 !important;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .report-table.owner-responsive-table thead {
+        display: none;
+    }
+
+    .report-table.owner-responsive-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .report-table.owner-responsive-table tbody tr {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        background: #fffefa;
+        border: 1px solid var(--border-light);
+        border-radius: 14px;
+        box-shadow: 0 2px 8px rgba(30, 30, 30, 0.04);
+    }
+
+    .report-table.owner-responsive-table tbody tr td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        padding: 7px 0;
+        border-bottom: 1px solid #f2ebe0;
+        white-space: normal;
+        text-align: right;
+        word-break: break-word;
+    }
+
+    .report-table.owner-responsive-table tbody tr td:last-child {
+        border-bottom: none;
+        padding-bottom: 2px;
+    }
+
+    .report-table.owner-responsive-table tbody tr td::before {
+        content: attr(data-label);
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-align: left;
+        flex-shrink: 0;
+        max-width: 46%;
     }
 }
 
-@media (max-width: 640px) {
-    .summary-cards.booking-grid {
-        grid-template-columns: 1fr;
-        gap: 0.85rem;
+@media (max-width: 480px) {
+    .topbar {
+        padding: 0.75rem 0.9rem;
+    }
+
+    .page-content {
+        padding: 1rem 0.85rem;
+    }
+
+    .bar-date {
+        font-size: 0.65rem;
+    }
+}
+
+@media (max-width: 390px) {
+    .owner-name {
+        font-size: 0.78rem;
+    }
+
+    .stat-number {
+        font-size: 1.15rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .owner-details,
+    .owner-dropdown {
+        display: none !important;
+    }
+
+    .chart-bars,
+    .bars-container {
+        gap: 8px !important;
+        min-width: 0 !important;
+    }
+
+    .bar-value {
+        font-size: 0.62rem !important;
     }
 }

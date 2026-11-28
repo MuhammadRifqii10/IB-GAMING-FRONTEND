@@ -1,6 +1,6 @@
 /* =========================================================
-   DASHBOARD OWNER - UNIFIED FULL RESPONSIVE CSS
-   Mendukung: Sewa PS, Laporan F&B, dan Laporan Booking
+   DASHBOARD OWNER - MASTER UNIFIED RESPONSIVE CSS
+   Mendukung: Sewa PS, F&B, Booking, dan Denda
    File: css/dashboard/owner.css
 ========================================================= */
 
@@ -195,7 +195,6 @@ img, svg {
     height: 18px;
 }
 
-/* Sidebar Overlay di Mobile */
 .sidebar-overlay {
     display: none;
     position: fixed;
@@ -357,7 +356,7 @@ img, svg {
 }
 
 /* =========================================================
-   4. KARTU METRIK KPI (3 ATAU 4 KOLOM)
+   4. KARTU METRIK KPI (2, 3, ATAU 4 KOLOM)
 ========================================================= */
 .summary-cards {
     display: grid;
@@ -366,7 +365,13 @@ img, svg {
     width: 100%;
 }
 
-/* Penyesuaian Khusus Laporan Booking (4 Kolom) */
+/* Grid Khusus Laporan Denda (2 Kolom Lebar di Desktop) */
+.summary-cards.denda-grid {
+    grid-template-columns: repeat(2, minmax(0, 420px));
+    gap: 1.5rem;
+}
+
+/* Grid Khusus Laporan Booking (4 Kolom) */
 .summary-cards.booking-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.25rem;
@@ -401,7 +406,7 @@ img, svg {
     object-fit: contain;
 }
 
-/* Ikon Bulat Outline Khusus Booking Disetujui/Ditolak */
+/* Icon Bulat Garis Booking */
 .stat-icon-box.border-icon-success,
 .stat-icon-box.border-icon-danger {
     background-color: transparent;
@@ -550,23 +555,29 @@ img, svg {
     filter: brightness(0.96);
 }
 
-/* Ketinggian Bar Laporan Sewa PS */
+/* Ketinggian Bar Sewa PS */
 .bar-1 { height: 90px; background-color: var(--color-bar-1); }
 .bar-2 { height: 130px; background-color: var(--color-bar-2); }
 .bar-3 { height: 165px; background-color: var(--color-bar-3); }
 .bar-4 { height: 120px; background-color: var(--color-bar-4); }
 
-/* Ketinggian Bar Laporan F&B */
+/* Ketinggian Bar F&B */
 .bar-fnb-1 { height: 100px; background-color: var(--color-bar-1); }
 .bar-fnb-2 { height: 125px; background-color: var(--color-bar-2); }
 .bar-fnb-3 { height: 155px; background-color: var(--color-bar-3); }
 .bar-fnb-4 { height: 70px; background-color: var(--color-bar-4); }
 
-/* Ketinggian Bar Laporan Booking */
+/* Ketinggian Bar Booking */
 .bar-booking-1 { height: 95px; background-color: var(--color-bar-1); }
 .bar-booking-2 { height: 125px; background-color: var(--color-bar-2); }
 .bar-booking-3 { height: 155px; background-color: var(--color-bar-3); }
 .bar-booking-4 { height: 105px; background-color: var(--color-bar-4); }
+
+/* Ketinggian Bar Denda Sesuai Desain */
+.bar-denda-1 { height: 85px; background-color: var(--color-bar-1); }
+.bar-denda-2 { height: 120px; background-color: var(--color-bar-2); }
+.bar-denda-3 { height: 160px; background-color: var(--color-bar-3); }
+.bar-denda-4 { height: 110px; background-color: var(--color-bar-4); }
 
 .bar-date {
     font-size: 0.75rem;
@@ -713,6 +724,7 @@ img, svg {
     .page-content { padding: 1.8rem 1.8rem; }
     .footer-badges { margin: 0 1.8rem 2rem 1.8rem; grid-template-columns: repeat(2, 1fr); }
     .summary-cards { grid-template-columns: repeat(2, 1fr); }
+    .summary-cards.denda-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 640px) {
@@ -727,6 +739,7 @@ img, svg {
     .banner-info p { font-size: 0.75rem; }
     
     .summary-cards,
+    .summary-cards.denda-grid,
     .summary-cards.booking-grid { 
         grid-template-columns: 1fr; 
         gap: 0.85rem; 
@@ -739,4 +752,140 @@ img, svg {
     .box-select, .btn-pdf-export { width: 100%; }
     .box-select select, .btn-pdf-export { width: 100%; text-align: center; }
     .footer-badges { margin: 0 1rem 1.8rem 1rem; grid-template-columns: 1fr; gap: 1.1rem; }
+}
+/* =========================================================
+   MOBILE ENHANCEMENTS (<= 768px) — DESKTOP SAFE
+========================================================= */
+
+@media (max-width: 768px) {
+    html,
+    body,
+    .dashboard-layout,
+    .main-wrapper {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .btn-hamburger,
+    .btn-notif,
+    .btn-close-sidebar {
+        min-width: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-pdf-export,
+    .box-select select {
+        min-height: 42px;
+    }
+
+    .chart-box,
+    .chart-container,
+    .chart-area {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .table-scroll {
+        overflow-x: visible;
+    }
+
+    .report-table.owner-responsive-table {
+        width: 100%;
+        min-width: 0 !important;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .report-table.owner-responsive-table thead {
+        display: none;
+    }
+
+    .report-table.owner-responsive-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .report-table.owner-responsive-table tbody tr {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        background: #fffefa;
+        border: 1px solid var(--border-light);
+        border-radius: 14px;
+        box-shadow: 0 2px 8px rgba(30, 30, 30, 0.04);
+    }
+
+    .report-table.owner-responsive-table tbody tr td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        padding: 7px 0;
+        border-bottom: 1px solid #f2ebe0;
+        white-space: normal;
+        text-align: right;
+        word-break: break-word;
+    }
+
+    .report-table.owner-responsive-table tbody tr td:last-child {
+        border-bottom: none;
+        padding-bottom: 2px;
+    }
+
+    .report-table.owner-responsive-table tbody tr td::before {
+        content: attr(data-label);
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-align: left;
+        flex-shrink: 0;
+        max-width: 46%;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        padding: 0.75rem 0.9rem;
+    }
+
+    .page-content {
+        padding: 1rem 0.85rem;
+    }
+
+    .bar-date {
+        font-size: 0.65rem;
+    }
+}
+
+@media (max-width: 390px) {
+    .owner-name {
+        font-size: 0.78rem;
+    }
+
+    .stat-number {
+        font-size: 1.15rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .owner-details,
+    .owner-dropdown {
+        display: none !important;
+    }
+
+    .chart-bars,
+    .bars-container {
+        gap: 8px !important;
+        min-width: 0 !important;
+    }
+
+    .bar-value {
+        font-size: 0.62rem !important;
+    }
 }

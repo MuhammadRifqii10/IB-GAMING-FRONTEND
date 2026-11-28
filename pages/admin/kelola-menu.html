@@ -398,24 +398,30 @@
                 type="button"
                 class="kelola-menu-tab active"
                 data-filter="semua"
+                aria-pressed="true"
             >
-                Semua Menu
+                <span>Semua Menu</span>
+                <span class="kelola-menu-tab-count count-all">0</span>
             </button>
 
             <button
                 type="button"
                 class="kelola-menu-tab"
                 data-filter="makanan"
+                aria-pressed="false"
             >
-                Makanan
+                <span>Makanan</span>
+                <span class="kelola-menu-tab-count count-food">0</span>
             </button>
 
             <button
                 type="button"
                 class="kelola-menu-tab"
                 data-filter="minuman"
+                aria-pressed="false"
             >
-                Minuman
+                <span>Minuman</span>
+                <span class="kelola-menu-tab-count count-drink">0</span>
             </button>
 
         </nav>
@@ -437,7 +443,7 @@
                 >
 
                 <input
-                    type="text"
+                    type="search"
                     class="kelola-menu-search"
                     placeholder="Cari menu..."
                     aria-label="Cari menu"
@@ -446,20 +452,26 @@
             </div>
 
 
-            <!-- CATEGORY -->
-            <button
-                type="button"
-                class="kelola-menu-category"
-            >
-                <span>Pilih Kategori</span>
+            <!-- CATEGORY DROPDOWN -->
+            <div class="kelola-menu-category-wrapper">
+
+                <select
+                    class="kelola-menu-category menu-category-select"
+                    aria-label="Pilih Kategori"
+                >
+                    <option value="semua" selected>Semua Kategori</option>
+                    <option value="makanan">Makanan</option>
+                    <option value="minuman">Minuman</option>
+                </select>
 
                 <img
-                    src="../../assets/Icon/Panah.svg"
+                    src="../../assets/Icon/Arrow.svg"
                     alt=""
                     class="kelola-menu-category-arrow"
                     aria-hidden="true"
                 >
-            </button>
+
+            </div>
 
 
             <!-- TOTAL MENU -->
@@ -1130,6 +1142,9 @@
 
     </div>
 
+    <script src="../../js/admin/kelola-menu.js"></script>
+
+<script src="../../js/admin/admin.js"></script>
 </body>
 
 </html>

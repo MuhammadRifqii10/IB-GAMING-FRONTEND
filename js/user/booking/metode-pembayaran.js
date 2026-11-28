@@ -1,819 +1,508 @@
 document.addEventListener("DOMContentLoaded", function () {
+    const paymentSummaryItems = document.getElementById("paymentSummaryItems");
+    const paymentSummaryError = document.getElementById("paymentSummaryError");
+    const paymentSummarySubtotal = document.getElementById("paymentSummarySubtotal");
+    const paymentErrorMessage = document.getElementById("paymentErrorMessage");
+    const confirmPaymentButton = document.getElementById("confirmPaymentButton");
+    const backToBookingButton = document.getElementById("backToBookingButton");
+    const paymentRadios = Array.from(
+        document.querySelectorAll('input[name="paymentMethod"]')
+    );
+    const paymentOptions = Array.from(
+        document.querySelectorAll(".payment-option")
+    );
 
-    /* =====================================================
-       ELEMENT
-    ===================================================== */
-
-    const paymentSummaryItems =
-        document.getElementById("paymentSummaryItems");
-
-    const paymentSummaryEmpty =
-        document.getElementById("paymentSummaryEmpty");
-
-    const paymentSummarySubtotal =
-        document.getElementById("paymentSummarySubtotal");
-
-    const confirmPaymentButton =
-        document.getElementById("confirmPaymentButton");
-
-    const paymentQris =
-        document.getElementById("paymentQris");
-
-    const paymentCash =
-        document.getElementById("paymentCash");
-
-
-    /* =====================================================
-       STORAGE KEY
-    ===================================================== */
-
-    const BOOKING_STORAGE_KEY =
-        "ibGamingBooking";
-
-    const PAYMENT_METHOD_STORAGE_KEY =
-        "ibGamingPaymentMethod";
-
-
-    /* =====================================================
-       DATA
-    ===================================================== */
+    const MISSING_BOOKING_MESSAGE =
+        "Data booking tidak ditemukan. Silakan kembali ke halaman booking.";
+    const MISSING_PAYMENT_METHOD_MESSAGE =
+        "Silakan pilih metode pembayaran terlebih dahulu.";
 
     let bookingData = null;
     let selectedPaymentMethod = "";
 
+    /* =========================================================
+       FORMATTER
+    ========================================================= */
 
-    /* =====================================================
-       FORMAT PRICE
-    ===================================================== */
-
-    function formatPrice(price) {
-
-        return "Rp " +
-            Number(price || 0).toLocaleString("id-ID");
-
+    function formatRupiah(value) {
+        const numeric = Number(value);
+        if (!Number.isFinite(numeric) || numeric < 0) {
+            return "-";
+        }
+        return new Intl.NumberFormat("id-ID", {
+            style: "currency",
+            currency: "IDR",
+            minimumFractionDigits: 0
+        })
+            .format(Math.round(numeric))
+            .replace(/\s+/g, "");
     }
 
-
-    /* =====================================================
-       FORMAT DATE
-    ===================================================== */
-
     function formatDate(dateString) {
-
         if (!dateString) {
             return "-";
         }
 
-        const date = new Date(dateString + "T00:00:00");
-
-        if (isNaN(date.getTime())) {
+        const parsed = new Date(dateString + "T00:00:00");
+        if (Number.isNaN(parsed.getTime())) {
             return dateString;
         }
 
-        return date.toLocaleDateString("id-ID", {
-            day: "2-digit",
+        return parsed.toLocaleDateString("id-ID", {
+            day: "numeric",
             month: "long",
             year: "numeric"
         });
-
     }
 
-
-    /* =====================================================
-       FORMAT TIME
-    ===================================================== */
-
     function formatTime(timeString) {
-
         if (!timeString) {
             return "-";
         }
 
         const parts = timeString.split(":");
-
         if (parts.length < 2) {
             return timeString;
         }
 
-        return parts[0] + ":" + parts[1];
-
+        return parts[0].padStart(2, "0") + ":" + parts[1].padStart(2, "0");
     }
 
+    function generateBookingId() {
+        const now = new Date();
+        return (
+            "IBG-PS-" +
+            now.getFullYear() +
+            String(now.getMonth() + 1).padStart(2, "0") +
+            String(now.getDate()).padStart(2, "0") +
+            "-" +
+            String(Math.floor(100 + Math.random() * 900))
+        );
+    }
 
-    /* =====================================================
-       LOAD BOOKING DATA
-    ===================================================== */
+    function normalizePaymentMethodLabel(value) {
+        const lower = String(value || "").trim().toLowerCase();
+        if (lower === "qris") {
+            return "QRIS";
+        }
+        if (lower === "cash" || lower === "tunai" || lower === "tunai (cash)") {
+            return "Tunai (Cash)";
+        }
+        return "";
+    }
+
+    /* =========================================================
+       LOAD BOOKING DATA (URL QUERY PARAMETERS)
+    ========================================================= */
 
     function loadBookingData() {
+        const params = new URLSearchParams(window.location.search);
 
-        const savedBooking =
-            localStorage.getItem(BOOKING_STORAGE_KEY);
+        const bookingId = (params.get("bookingId") || "").trim() || generateBookingId();
 
+        const ps = (
+            params.get("ps") ||
+            params.get("playstation") ||
+            ""
+        ).trim();
 
-        if (!savedBooking) {
-
-            bookingData = null;
-
-            return;
-
-        }
-
-
-        try {
-
-            const parsedBooking =
-                JSON.parse(savedBooking);
-
-
-            if (parsedBooking) {
-
-                bookingData = parsedBooking;
-
-            } else {
-
-                bookingData = null;
-
-            }
-
-        } catch (error) {
-
-            console.error(
-                "Gagal membaca data booking:",
-                error
-            );
-
-            bookingData = null;
-
-        }
-
-    }
-
-
-    /* =====================================================
-       GET PLAYSTATION DATA
-    ===================================================== */
-
-    function getPlayStationName() {
-
-        if (!bookingData) {
-            return "Belum dipilih";
-        }
-
-        return (
-            bookingData.playstation ||
-            bookingData.ps ||
-            "Belum dipilih"
+        const psPrice = Number(
+            params.get("psPrice") || params.get("playstationPrice") || 0
         );
 
-    }
+        const psImage = (params.get("psImage") || "").trim();
 
-
-    function getPlayStationPrice() {
-
-        if (!bookingData) {
-            return 0;
-        }
-
-        return Number(
-            bookingData.playstationPrice ||
-            bookingData.psPrice ||
-            0
-        );
-
-    }
-
-
-    /* =====================================================
-       GET TV DATA
-    ===================================================== */
-
-    function getTVName() {
-
-        if (!bookingData) {
-            return "Tidak digunakan";
-        }
-
+        const tvRaw = (params.get("tv") || "none").trim();
         const tv =
-            bookingData.tv || "none";
-
-
-        if (
-            tv === "none" ||
-            tv === "" ||
-            tv === "Tidak menggunakan TV"
-        ) {
-
-            return "Tidak digunakan";
-
-        }
-
-
-        return tv;
-
-    }
-
-
-    function getTVPrice() {
-
-        if (!bookingData) {
-            return 0;
-        }
-
-        return Number(
-            bookingData.tvPrice || 0
-        );
-
-    }
-
-
-    /* =====================================================
-       GET SCHEDULE DATA
-    ===================================================== */
-
-    function getPickupDate() {
-
-        if (!bookingData) {
-            return "";
-        }
-
-        return (
-            bookingData.pickupDate ||
-            bookingData.tanggalPengambilan ||
-            ""
-        );
-
-    }
-
-
-    function getPickupTime() {
-
-        if (!bookingData) {
-            return "";
-        }
-
-        return (
-            bookingData.pickupTime ||
-            bookingData.jamPengambilan ||
-            ""
-        );
-
-    }
-
-
-    function getReturnDate() {
-
-        if (!bookingData) {
-            return "";
-        }
-
-        return (
-            bookingData.returnDate ||
-            bookingData.tanggalPengembalian ||
-            ""
-        );
-
-    }
-
-
-    function getDuration() {
-
-        if (!bookingData) {
-            return 0;
-        }
-
-        return Number(
-            bookingData.duration ||
-            bookingData.durasi ||
-            0
-        );
-
-    }
-
-
-    /* =====================================================
-       GET TOTAL
-    ===================================================== */
-
-    function getTotal() {
-
-        if (!bookingData) {
-            return 0;
-        }
-
-        /*
-         * Jika total sudah disimpan dari booking-form,
-         * gunakan total tersebut.
-         */
-
-        if (
-            bookingData.total !== undefined &&
-            bookingData.total !== null
-        ) {
-
-            return Number(bookingData.total);
-
-        }
-
-
-        if (
-            bookingData.totalPrice !== undefined &&
-            bookingData.totalPrice !== null
-        ) {
-
-            return Number(bookingData.totalPrice);
-
-        }
-
-
-        /*
-         * Fallback:
-         * (Harga PS + Harga TV) × Durasi
-         */
-
-        const psPrice =
-            getPlayStationPrice();
+            tvRaw === "" ||
+            tvRaw.toLowerCase() === "none" ||
+            tvRaw.toLowerCase() === "tidak menggunakan tv"
+                ? "none"
+                : tvRaw;
 
         const tvPrice =
-            getTVPrice();
+            tv === "none" ? 0 : Number(params.get("tvPrice") || 0);
 
-        const duration =
-            getDuration();
+        const tvImage =
+            tv === "none" ? "" : (params.get("tvImage") || "").trim();
 
+        const pickupDate = (
+            params.get("pickupDate") ||
+            params.get("tanggalPengambilan") ||
+            ""
+        ).trim();
 
-        return (
-            (psPrice + tvPrice) *
-            duration
-        );
+        const pickupTime = (
+            params.get("pickupTime") ||
+            params.get("jamPengambilan") ||
+            ""
+        ).trim();
 
+        const returnDate = (
+            params.get("returnDate") ||
+            params.get("tanggalPengembalian") ||
+            ""
+        ).trim();
+
+        let duration = Number(params.get("duration") || params.get("durasi") || 0);
+
+        if ((!Number.isFinite(duration) || duration <= 0) && pickupDate && returnDate) {
+            const start = new Date(pickupDate + "T00:00:00");
+            const end = new Date(returnDate + "T00:00:00");
+            if (!Number.isNaN(start.getTime()) && !Number.isNaN(end.getTime())) {
+                const diffDays = Math.round(
+                    (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)
+                );
+                duration = diffDays > 0 ? diffDays : 0;
+            }
+        }
+
+        const totalParamRaw = params.get("total") || params.get("totalPrice");
+        const parsedTotalParam =
+            totalParamRaw !== null && totalParamRaw !== ""
+                ? Number(totalParamRaw)
+                : NaN;
+
+        const computedTotal =
+            Number.isFinite(psPrice) &&
+            Number.isFinite(tvPrice) &&
+            Number.isFinite(duration) &&
+            duration > 0
+                ? (psPrice + tvPrice) * duration
+                : 0;
+
+        const total =
+            Number.isFinite(parsedTotalParam) && parsedTotalParam > 0
+                ? parsedTotalParam
+                : computedTotal;
+
+        const paymentMethod = (params.get("paymentMethod") || "").trim();
+
+        const hasValidBooking =
+            Boolean(ps) &&
+            Number.isFinite(total) &&
+            total > 0 &&
+            Number.isFinite(duration) &&
+            duration > 0;
+
+        if (!hasValidBooking) {
+            bookingData = null;
+            return null;
+        }
+
+        bookingData = {
+            bookingId: bookingId,
+            ps: ps,
+            psPrice: Number.isFinite(psPrice) ? psPrice : 0,
+            psImage: psImage,
+            tv: tv,
+            tvPrice: Number.isFinite(tvPrice) ? tvPrice : 0,
+            tvImage: tvImage,
+            pickupDate: pickupDate,
+            pickupTime: pickupTime,
+            returnDate: returnDate,
+            duration: duration,
+            total: total,
+            paymentMethod: paymentMethod
+        };
+
+        return bookingData;
     }
 
+    /* =========================================================
+       RENDER RINGKASAN & TOTAL
+    ========================================================= */
 
-    /* =====================================================
-       RENDER BOOKING SUMMARY
-    ===================================================== */
+    function createProductRow(label, name, priceText, imageSrc) {
+        const row = document.createElement("div");
+        row.className = "booking-summary-product";
+
+        if (imageSrc) {
+            const imageWrap = document.createElement("div");
+            imageWrap.className = "booking-summary-product-image";
+
+            const img = document.createElement("img");
+            img.src = imageSrc;
+            img.alt = name;
+            imageWrap.appendChild(img);
+            row.appendChild(imageWrap);
+        }
+
+        const info = document.createElement("div");
+        info.className = "booking-summary-product-info";
+
+        const labelEl = document.createElement("span");
+        labelEl.className = "booking-summary-product-label";
+        labelEl.textContent = label;
+
+        const nameEl = document.createElement("p");
+        nameEl.className = "booking-summary-product-name";
+        nameEl.textContent = name;
+
+        const priceEl = document.createElement("span");
+        priceEl.className = "booking-summary-product-price";
+        priceEl.textContent = priceText;
+
+        info.appendChild(labelEl);
+        info.appendChild(nameEl);
+        info.appendChild(priceEl);
+        row.appendChild(info);
+
+        return row;
+    }
+
+    function createScheduleRow(label, value) {
+        const row = document.createElement("div");
+        row.className = "booking-summary-schedule-row";
+
+        const labelEl = document.createElement("span");
+        labelEl.className = "booking-summary-schedule-label";
+        labelEl.textContent = label;
+
+        const valueEl = document.createElement("span");
+        valueEl.className = "booking-summary-schedule-value";
+        valueEl.textContent = value;
+
+        row.appendChild(labelEl);
+        row.appendChild(valueEl);
+
+        return row;
+    }
 
     function renderBookingSummary() {
-
         if (!paymentSummaryItems) {
             return;
         }
-
 
         paymentSummaryItems.innerHTML = "";
 
-
-        /* ================================================
-           EMPTY STATE
-        ================================================ */
-
         if (!bookingData) {
-
-            if (paymentSummaryEmpty) {
-
-                paymentSummaryEmpty.classList.add("active");
-
+            if (paymentSummaryError) {
+                paymentSummaryError.hidden = false;
             }
-
-            updateTotal(0);
-
-            return;
-
-        }
-
-
-        if (paymentSummaryEmpty) {
-
-            paymentSummaryEmpty.classList.remove("active");
-
-        }
-
-
-        /* ================================================
-           PLAYSTATION
-        ================================================ */
-
-        createSummaryItem(
-            "PlayStation",
-            getPlayStationName(),
-            formatPrice(getPlayStationPrice()) + " / hari"
-        );
-
-
-        /* ================================================
-           TV
-        ================================================ */
-
-        createSummaryItem(
-            "TV",
-            getTVName(),
-            getTVPrice() > 0
-                ? formatPrice(getTVPrice()) + " / hari"
-                : "Gratis / Tidak digunakan"
-        );
-
-
-        /* ================================================
-           TANGGAL PENGAMBILAN
-        ================================================ */
-
-        createSummaryItem(
-            "Tanggal Pengambilan",
-            formatDate(getPickupDate()),
-            ""
-        );
-
-
-        /* ================================================
-           JAM PENGAMBILAN
-        ================================================ */
-
-        createSummaryItem(
-            "Jam Pengambilan",
-            formatTime(getPickupTime()),
-            ""
-        );
-
-
-        /* ================================================
-           TANGGAL PENGEMBALIAN
-        ================================================ */
-
-        createSummaryItem(
-            "Tanggal Pengembalian",
-            formatDate(getReturnDate()),
-            ""
-        );
-
-
-        /* ================================================
-           DURASI
-        ================================================ */
-
-        const duration =
-            getDuration();
-
-        createSummaryItem(
-            "Durasi",
-            duration > 0
-                ? duration + " Hari"
-                : "-",
-            ""
-        );
-
-
-        /* ================================================
-           TOTAL
-        ================================================ */
-
-        updateTotal(
-            getTotal()
-        );
-
-    }
-
-
-    /* =====================================================
-       CREATE SUMMARY ITEM
-    ===================================================== */
-
-    function createSummaryItem(
-        label,
-        value,
-        detail
-    ) {
-
-        if (!paymentSummaryItems) {
+            if (confirmPaymentButton) {
+                confirmPaymentButton.disabled = true;
+            }
+            updateBookingTotal(null);
             return;
         }
 
-
-        const item =
-            document.createElement("div");
-
-        item.className =
-            "payment-summary-item booking-summary-item";
-
-
-        const info =
-            document.createElement("div");
-
-        info.className =
-            "payment-summary-item-info";
-
-
-        const labelElement =
-            document.createElement("span");
-
-        labelElement.className =
-            "payment-summary-item-label";
-
-        labelElement.textContent =
-            label;
-
-
-        const valueElement =
-            document.createElement("strong");
-
-        valueElement.className =
-            "payment-summary-item-name";
-
-        valueElement.textContent =
-            value;
-
-
-        info.appendChild(
-            labelElement
-        );
-
-        info.appendChild(
-            valueElement
-        );
-
-
-        if (detail) {
-
-            const detailElement =
-                document.createElement("small");
-
-            detailElement.className =
-                "payment-summary-item-price";
-
-            detailElement.textContent =
-                detail;
-
-            info.appendChild(
-                detailElement
-            );
-
+        if (paymentSummaryError) {
+            paymentSummaryError.hidden = true;
         }
-
-
-        item.appendChild(
-            info
-        );
-
+        if (confirmPaymentButton) {
+            confirmPaymentButton.disabled = false;
+        }
 
         paymentSummaryItems.appendChild(
-            item
+            createProductRow(
+                "PlayStation",
+                bookingData.ps,
+                formatRupiah(bookingData.psPrice) + "/hari",
+                bookingData.psImage
+            )
         );
 
+        if (bookingData.tv !== "none") {
+            paymentSummaryItems.appendChild(
+                createProductRow(
+                    "Tambahan TV",
+                    bookingData.tv,
+                    formatRupiah(bookingData.tvPrice) + "/hari",
+                    bookingData.tvImage
+                )
+            );
+        }
+
+        const scheduleBox = document.createElement("div");
+        scheduleBox.className = "booking-summary-schedule";
+
+        if (bookingData.tv === "none") {
+            scheduleBox.appendChild(
+                createScheduleRow("TV", "Tidak menggunakan TV")
+            );
+        }
+
+        scheduleBox.appendChild(
+            createScheduleRow("Tanggal Pengambilan", formatDate(bookingData.pickupDate))
+        );
+        scheduleBox.appendChild(
+            createScheduleRow("Jam Pengambilan", formatTime(bookingData.pickupTime))
+        );
+        scheduleBox.appendChild(
+            createScheduleRow("Tanggal Pengembalian", formatDate(bookingData.returnDate))
+        );
+        scheduleBox.appendChild(
+            createScheduleRow("Durasi Sewa", bookingData.duration + " hari")
+        );
+
+        paymentSummaryItems.appendChild(scheduleBox);
+
+        updateBookingTotal(bookingData.total);
     }
 
-
-    /* =====================================================
-       UPDATE TOTAL
-    ===================================================== */
-
-    function updateTotal(total) {
-
+    function updateBookingTotal(totalAmount) {
         if (!paymentSummarySubtotal) {
             return;
         }
 
-        paymentSummarySubtotal.textContent =
-            formatPrice(total);
+        if (totalAmount === null || totalAmount === undefined) {
+            paymentSummarySubtotal.textContent = "-";
+            return;
+        }
 
+        paymentSummarySubtotal.textContent = formatRupiah(totalAmount);
     }
 
+    /* =========================================================
+       VALIDASI & PESAN INLINE
+    ========================================================= */
 
-    /* =====================================================
-       LOAD SAVED PAYMENT METHOD
-    ===================================================== */
-
-    function loadSelectedPaymentMethod() {
-
-        const savedMethod =
-            localStorage.getItem(
-                PAYMENT_METHOD_STORAGE_KEY
-            );
-
-
-        if (savedMethod === "qris") {
-
-            selectedPaymentMethod =
-                "qris";
-
-
-            if (paymentQris) {
-
-                paymentQris.checked =
-                    true;
-
-            }
-
+    function showValidationMessage(message) {
+        if (!paymentErrorMessage) {
+            return;
         }
 
-        else if (savedMethod === "cash") {
-
-            selectedPaymentMethod =
-                "cash";
-
-
-            if (paymentCash) {
-
-                paymentCash.checked =
-                    true;
-
-            }
-
+        if (!message) {
+            paymentErrorMessage.textContent = "";
+            paymentErrorMessage.hidden = true;
+            return;
         }
 
-        else {
-
-            selectedPaymentMethod =
-                "";
-
-
-            if (paymentQris) {
-
-                paymentQris.checked =
-                    false;
-
-            }
-
-
-            if (paymentCash) {
-
-                paymentCash.checked =
-                    false;
-
-            }
-
-        }
-
+        paymentErrorMessage.textContent = message;
+        paymentErrorMessage.hidden = false;
     }
 
+    function validatePaymentMethod() {
+        if (!bookingData) {
+            showValidationMessage(MISSING_BOOKING_MESSAGE);
+            return false;
+        }
 
-    /* =====================================================
-       PILIH QRIS
-    ===================================================== */
+        const checkedRadio = paymentRadios.find(function (radio) {
+            return radio.checked;
+        });
 
-    if (paymentQris) {
+        selectedPaymentMethod = checkedRadio ? checkedRadio.value : "";
 
-        paymentQris.addEventListener(
-            "change",
-            function () {
+        if (!selectedPaymentMethod) {
+            showValidationMessage(MISSING_PAYMENT_METHOD_MESSAGE);
+            return false;
+        }
 
+        showValidationMessage("");
+        return true;
+    }
+
+    /* =========================================================
+       METODE PEMBAYARAN
+    ========================================================= */
+
+    function syncSelectedOptionStyles() {
+        paymentOptions.forEach(function (option) {
+            const radio = option.querySelector('input[name="paymentMethod"]');
+            const isChecked = Boolean(radio && radio.checked);
+            option.classList.toggle("is-selected", isChecked);
+        });
+    }
+
+    function handlePaymentMethod() {
+        if (bookingData && bookingData.paymentMethod) {
+            const normalized = normalizePaymentMethodLabel(bookingData.paymentMethod);
+            const targetValue = normalized === "Tunai (Cash)" ? "cash" : normalized === "QRIS" ? "qris" : "";
+            if (targetValue) {
+                paymentRadios.forEach(function (radio) {
+                    radio.checked = radio.value === targetValue;
+                });
+            }
+        }
+
+        const initialChecked = paymentRadios.find(function (radio) {
+            return radio.checked;
+        });
+        selectedPaymentMethod = initialChecked ? initialChecked.value : "";
+        syncSelectedOptionStyles();
+
+        paymentRadios.forEach(function (radio) {
+            radio.addEventListener("change", function () {
                 if (!this.checked) {
                     return;
                 }
-
-
-                selectedPaymentMethod =
-                    "qris";
-
-
-                localStorage.setItem(
-                    PAYMENT_METHOD_STORAGE_KEY,
-                    "qris"
-                );
-
-            }
-        );
-
+                selectedPaymentMethod = this.value;
+                syncSelectedOptionStyles();
+                showValidationMessage("");
+            });
+        });
     }
 
+    /* =========================================================
+       TOMBOL KEMBALI & KONFIRMASI
+    ========================================================= */
 
-    /* =====================================================
-       PILIH CASH
-    ===================================================== */
+    function handleBackButton() {
+        if (!backToBookingButton) {
+            return;
+        }
 
-    if (paymentCash) {
-
-        paymentCash.addEventListener(
-            "change",
-            function () {
-
-                if (!this.checked) {
-                    return;
-                }
-
-
-                selectedPaymentMethod =
-                    "cash";
-
-
-                localStorage.setItem(
-                    PAYMENT_METHOD_STORAGE_KEY,
-                    "cash"
-                );
-
-            }
-        );
-
+        backToBookingButton.addEventListener("click", function () {
+            window.location.href = "booking-form.html";
+        });
     }
 
+    function buildForwardQueryString(paymentMethodLabel) {
+        const params = new URLSearchParams({
+            bookingId: bookingData.bookingId,
+            ps: bookingData.ps,
+            psPrice: String(bookingData.psPrice),
+            psImage: bookingData.psImage,
+            tv: bookingData.tv,
+            tvPrice: String(bookingData.tvPrice),
+            tvImage: bookingData.tvImage,
+            pickupDate: bookingData.pickupDate,
+            pickupTime: bookingData.pickupTime,
+            returnDate: bookingData.returnDate,
+            duration: String(bookingData.duration),
+            total: String(bookingData.total),
+            paymentMethod: paymentMethodLabel
+        });
 
-    /* =====================================================
-       KONFIRMASI PEMBAYARAN
-    ===================================================== */
-
-    if (confirmPaymentButton) {
-
-        confirmPaymentButton.addEventListener(
-            "click",
-            function () {
-
-                /* ========================================
-                   CEK BOOKING
-                ======================================== */
-
-                if (!bookingData) {
-
-                    alert(
-                        "Data booking tidak ditemukan. Silakan kembali ke halaman booking."
-                    );
-
-                    return;
-
-                }
-
-
-                /* ========================================
-                   CEK METODE PEMBAYARAN
-                ======================================== */
-
-                if (!selectedPaymentMethod) {
-
-                    alert(
-                        "Silakan pilih metode pembayaran terlebih dahulu."
-                    );
-
-                    return;
-
-                }
-
-
-                /* ========================================
-                   SIMPAN METODE PEMBAYARAN
-                ======================================== */
-
-                localStorage.setItem(
-                    PAYMENT_METHOD_STORAGE_KEY,
-                    selectedPaymentMethod
-                );
-
-
-                /* ========================================
-                   UPDATE DATA BOOKING
-                ======================================== */
-
-                bookingData.paymentMethod =
-                    selectedPaymentMethod;
-
-                bookingData.total =
-                    getTotal();
-
-
-                localStorage.setItem(
-                    BOOKING_STORAGE_KEY,
-                    JSON.stringify(bookingData)
-                );
-
-
-                /* ========================================
-                   REDIRECT
-                ======================================== */
-
-                if (
-                    selectedPaymentMethod ===
-                    "qris"
-                ) {
-
-                    window.location.href =
-                        "pembayaran-qris.html";
-
-                    return;
-
-                }
-
-
-                if (
-                    selectedPaymentMethod ===
-                    "cash"
-                ) {
-
-                    window.location.href =
-                        "pesanan-berhasil.html";
-
-                    return;
-
-                }
-
-            }
-        );
-
+        return params.toString();
     }
 
+    function handleConfirmPayment() {
+        if (!confirmPaymentButton) {
+            return;
+        }
 
-    /* =====================================================
-       INITIALIZE
-    ===================================================== */
+        confirmPaymentButton.addEventListener("click", function () {
+            if (!validatePaymentMethod()) {
+                return;
+            }
 
-    loadBookingData();
+            if (selectedPaymentMethod === "qris") {
+                const queryString = buildForwardQueryString("QRIS");
+                window.location.href = "pembayaran-qris.html?" + queryString;
+                return;
+            }
 
-    loadSelectedPaymentMethod();
+            if (selectedPaymentMethod === "cash") {
+                const queryString = buildForwardQueryString("Tunai (Cash)");
+                window.location.href = "pesanan-berhasil.html?" + queryString;
+            }
+        });
+    }
 
-    renderBookingSummary();
+    /* =========================================================
+       INISIALISASI HALAMAN
+    ========================================================= */
 
+    function initializePaymentPage() {
+        loadBookingData();
+        renderBookingSummary();
+        handlePaymentMethod();
+        handleBackButton();
+        handleConfirmPayment();
+    }
+
+    initializePaymentPage();
 });

@@ -299,7 +299,7 @@
                     Berhasil
                 </h1>
 
-                <p>
+                <p id="successHeroDescription">
                     Booking Kamu berhasil diterima.
                     Silakan lakukan pembayaran tunai
                     saat pengambilan unit.
@@ -400,8 +400,8 @@
                             Metode Pembayaran
                         </span>
 
-                        <strong>
-                            Tunai (Cash)
+                        <strong id="successPaymentMethod">
+                            -
                         </strong>
 
                     </div>
@@ -413,7 +413,7 @@
                             Status
                         </span>
 
-                        <span class="success-status">
+                        <span class="success-status" id="successPaymentStatus">
 
                             <span class="success-status-dot"></span>
 
@@ -430,7 +430,7 @@
                      PAYMENT NOTE
                 ========================================== -->
 
-                <div class="cash-payment-information">
+                <div class="cash-payment-information" id="successPaymentNote">
 
                     <div class="cash-information-icon">
                         !
@@ -438,11 +438,11 @@
 
                     <div class="cash-information-content">
 
-                        <h3>
+                        <h3 id="successPaymentNoteTitle">
                             Pembayaran Tunai
                         </h3>
 
-                        <p>
+                        <p id="successPaymentNoteText">
                             Silakan lakukan pembayaran
                             secara tunai di kasir IB Gaming
                             sebelum pesanan diproses.
@@ -493,6 +493,14 @@
                   
 
 
+                    <!-- DYNAMIC BOOKING SUMMARY -->
+
+                    <div
+                        class="success-summary-items"
+                        id="successSummaryItems"
+                    ></div>
+
+
                     <!-- EMPTY -->
 
                     <div
@@ -507,7 +515,7 @@
                         >
 
                         <p>
-                            Belum ada pesanan.
+                            Data booking tidak ditemukan. Silakan kembali ke halaman booking.
                         </p>
 
                     </div>
@@ -522,7 +530,7 @@
                         </span>
 
                         <strong id="successSummarySubtotal">
-                            Rp 0
+                            -
                         </strong>
 
                     </div>
@@ -537,7 +545,7 @@
                         </span>
 
                         <strong id="successSummaryTotal">
-                            Rp 0
+                            -
                         </strong>
 
                     </div>
@@ -695,7 +703,7 @@
 
 <script src="../../../js/global.js"></script>
 
-<script src="../../../js/user/fnb/pesanan-berhasil.js"></script>
+<script src="../../../js/user/booking/pesanan-berhasil.js"></script>
 
 </body>
 

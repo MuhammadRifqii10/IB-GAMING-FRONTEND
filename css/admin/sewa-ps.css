@@ -1,6 +1,7 @@
 /* =========================================================
    SEWA PLAYSTATION
    IB GAMING ADMIN
+   Fokus hanya pada halaman Sewa PS (tanpa mengubah layout global)
    ========================================================= */
 
 
@@ -12,6 +13,10 @@
     width: 100%;
     max-width: 1400px;
     margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 
@@ -21,30 +26,23 @@
 
 .sewa-page-heading {
     width: 100%;
-    min-height: 104px;
 
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    padding: 12px 0 18px;
-    transform: translateY(-25px);
+    gap: 16px;
 }
-
-
-/* TITLE */
 
 .sewa-page-title-row {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
 }
 
 .sewa-page-title-icon {
     width: 42px;
     height: 42px;
-
     flex-shrink: 0;
-
     object-fit: contain;
 }
 
@@ -58,24 +56,20 @@
     margin: 0;
 
     color: #29231F;
-
-    font-family: var(--font-body);
-    font-size: 16px;
+    font-family: var(--font-heading);
+    font-size: 24px;
     font-weight: 600;
-
     line-height: 1.2;
 }
 
 .sewa-page-title-text p {
-    margin-top: 4px;
+    margin: 4px 0 0;
 
     color: #8F877E;
-
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 400;
-
-    line-height: 1.3;
+    line-height: 1.35;
 }
 
 
@@ -86,11 +80,8 @@
 .sewa-date-time {
     display: flex;
     align-items: center;
-    gap: 9px;
-
-    margin-top: 2px;
+    gap: 10px;
 }
-
 
 .sewa-date,
 .sewa-time {
@@ -100,29 +91,21 @@
     align-items: center;
 
     background: #FFFFFF;
-
     border: 1px solid #E5DCD0;
     border-radius: 10px;
 
-    color: #625A52;
-
+    color: #5C544D;
     font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 400;
-
+    font-size: 12px;
+    font-weight: 500;
     white-space: nowrap;
+    box-sizing: border-box;
 }
-
-
-/* DATE */
 
 .sewa-date {
-    gap: 9px;
-    padding: 0 12px 0 9px;
+    gap: 10px;
+    padding: 0 14px 0 10px;
 }
-
-
-/* ICON WARP */
 
 .sewa-date-icon-wrapper {
     width: 28px;
@@ -131,123 +114,87 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     flex-shrink: 0;
 
     background: #FFF5EB;
-
     border-radius: 50%;
 }
 
-
 .sewa-calendar-icon {
-    width: 17px;
-    height: 17px;
-
+    width: 16px;
+    height: 16px;
     display: block;
-
     object-fit: contain;
 }
 
-
-/* TIME */
-
 .sewa-time {
     gap: 8px;
-
-    padding: 0 12px;
+    padding: 0 14px;
 }
 
-
 .sewa-time-icon {
-    width: 17px;
-    height: 17px;
-
+    width: 16px;
+    height: 16px;
     display: block;
-
     object-fit: contain;
 }
 
 
 /* =========================================================
-   SUMMARY
+   SUMMARY CARDS
    ========================================================= */
 
 .sewa-summary {
     width: 100%;
 
     display: grid;
-
     grid-template-columns:
         minmax(0, 1fr)
         minmax(0, 1fr)
-        minmax(0, 1.5fr);
-
-    gap: 20px;
-    transform: translateY(-40px);
-    margin-bottom: 10px;
+        minmax(0, 1.4fr);
+    gap: 18px;
 }
-
-
-/* CARD */
 
 .sewa-summary-card {
     width: 100%;
-    min-height: 110px;
+    min-height: 112px;
 
-    padding: 15px 17px 13px;
+    padding: 16px 20px 14px;
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 
     background: #FFFEFA;
-
     border: 1px solid #E5DCD0;
-    border-radius: 10px;
-
+    border-radius: 12px;
     box-sizing: border-box;
 }
-
-
-/* TOP */
 
 .sewa-summary-top {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 14px;
 }
 
-
-/* ICON WARP */
-
 .sewa-summary-icon {
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
 
     display: flex;
     align-items: center;
     justify-content: center;
-
     flex-shrink: 0;
 
-    border-radius: 10px;
+    border-radius: 12px;
 }
-
-
-/* ICON */
 
 .sewa-summary-icon img {
     width: 22px;
     height: 22px;
-
     display: block;
-
     object-fit: contain;
 }
-
-
-/* SEWA AKTIF */
 
 .sewa-summary-icon-active {
     background: #E5FBE7;
@@ -265,9 +212,6 @@
         contrast(87%);
 }
 
-
-/* SEWA HARI INI */
-
 .sewa-summary-icon-today {
     background: #E5F0FF;
 }
@@ -283,9 +227,6 @@
         brightness(91%)
         contrast(93%);
 }
-
-
-/* TOTAL */
 
 .sewa-summary-icon-income {
     background: #F5EBDD;
@@ -303,79 +244,58 @@
         contrast(88%);
 }
 
-
-/* LABEL */
-
 .sewa-summary-label {
     margin: 0;
 
-    color: #29231F;
-
+    color: #5C544D;
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
-
-    line-height: 1.2;
+    line-height: 1.25;
 }
-
-
-/* VALUE */
 
 .sewa-summary-value {
-    margin: 3px 0 0;
+    margin: 4px 0 0;
 
-    color: #111111;
-
+    color: #29231F;
     font-family: var(--font-body);
-    font-size: 27px;
+    font-size: 28px;
     font-weight: 700;
-
-    line-height: 1;
+    line-height: 1.05;
 }
-
-
-/* INCOME VALUE */
 
 .sewa-summary-income-value {
-    margin: 3px 0 0;
+    margin: 4px 0 0;
 
-    color: #111111;
-
+    color: #29231F;
     font-family: var(--font-body);
-    font-size: 25px;
+    font-size: 26px;
     font-weight: 700;
-
-    line-height: 1;
+    line-height: 1.05;
+    white-space: nowrap;
 }
 
-
-/* DESCRIPTION */
-
 .sewa-summary-description {
-    margin: 0 0 0 57px;
+    margin: 8px 0 0 62px;
 
     color: #958C82;
-
     font-family: var(--font-body);
-    font-size: 8px;
+    font-size: 11px;
     font-weight: 400;
-
     line-height: 1.2;
 }
 
 
 /* =========================================================
-   UNIT LAYOUT
+   UNIT LAYOUT (KIRI: GRID 16 UNIT | KANAN: UNIT DIPILIH)
    ========================================================= */
 
 .sewa-unit-layout {
     width: 100%;
 
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 240px;
-
-    gap: 14px;
-    transform: translateY(-25px);
+    grid-template-columns: minmax(0, 1fr) 295px;
+    gap: 20px;
     align-items: start;
 }
 
@@ -385,152 +305,96 @@
    ========================================================= */
 
 .sewa-unit-panel {
-    width: 900px;
-    height: 675px;
+    width: 100%;
+    min-width: 0;
 
     background: #FFFEFA;
-
     border: 1px solid #E5DCD0;
-    border-radius: 10px;
-
+    border-radius: 12px;
+    box-sizing: border-box;
     overflow: hidden;
 }
 
 
 /* =========================================================
-   PANEL HEADER
+   PANEL HEADER & LEGEND
    ========================================================= */
 
 .sewa-panel-header {
     width: 100%;
-    height: 52px;
+    min-height: 60px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 14px;
 
-    padding: 0 15px;
-
+    padding: 0 22px;
     border-bottom: 1px solid #EEE6DB;
+    box-sizing: border-box;
 }
-
-
-/* TITLE */
 
 .sewa-panel-title {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
 }
 
+.sewa-panel-title-icon {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
 
-/* TITLE ICON WARP */
-
-
+.sewa-panel-title-icon img {
+    width: 22px;
+    height: 22px;
+    display: block;
+    object-fit: contain;
+}
 
 .sewa-panel-title h2 {
     margin: 0;
 
     color: #29231F;
-
     font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 500;
-
+    font-size: 16px;
+    font-weight: 600;
     line-height: 1.2;
 }
 
-
-/* =========================================================
-   LEGEND
-   ========================================================= */
-
-/* =========================================================
-   STATUS LEGEND
-   ========================================================= */
-
-/* =========================================================
-   LEGEND - DOT
-   ========================================================= */
-
-.sewa-status-legend .sewa-status-dot.available {
-    width: 9px;
-    height: 9px;
-
-    display: inline-block;
-    flex-shrink: 0;
-
-    background: #35B968 !important;
-
-    border: none;
-
-    border-radius: 50%;
-}
-
-.sewa-status-legend .sewa-status-dot.occupied {
-    width: 9px;
-    height: 9px;
-
-    display: inline-block;
-    flex-shrink: 0;
-
-    background: #4B8BEA !important;
-
-    border: none;
-
-    border-radius: 50%;
-}
-
-
-   
 .sewa-status-legend {
     display: flex;
     align-items: center;
-
-    gap: 16px;
+    gap: 18px;
 }
-
 
 .sewa-legend-item {
     display: inline-flex;
     align-items: center;
+    gap: 7px;
 
-    gap: 6px;
-
-    color: #766E65;
-
+    color: #5C544D;
     font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 400;
-
+    font-size: 12px;
+    font-weight: 500;
     white-space: nowrap;
 }
 
-
-.sewa-unit-status .sewa-status-dot {
-    width: 8px;
-    height: 8px;
-
+.sewa-status-dot {
+    width: 9px;
+    height: 9px;
+    display: inline-block;
     flex-shrink: 0;
-
-    background: transparent !important;
-
-    border: 1.5px solid #111111;
-
     border-radius: 50%;
-
-    box-sizing: border-box;
 }
-
-
-/* AVAILABLE */
 
 .sewa-status-dot.available {
     background: #35B968;
 }
-
-
-/* OCCUPIED */
 
 .sewa-status-dot.occupied {
     background: #4B8BEA;
@@ -538,25 +402,18 @@
 
 
 /* =========================================================
-   UNIT GRID
+   UNIT GRID (4 x 4)
    ========================================================= */
 
 .sewa-unit-grid {
     width: 100%;
 
     display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
 
-    grid-template-columns: repeat(4, 180px);
-    grid-auto-rows: 110px;
-
-    column-gap:48px;
-    row-gap: 38px;
-
-    padding: 12px;
-
+    padding: 20px 22px 22px;
     box-sizing: border-box;
-
-    justify-content: start;
 }
 
 
@@ -565,56 +422,52 @@
    ========================================================= */
 
 .sewa-unit-card {
-    width: 180px;
-    height: 124px;
+    width: 100%;
+    min-width: 0;
+    min-height: 164px;
 
-    padding: 10px 10px 100px;
+    padding: 15px 15px 14px;
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 10px;
 
+    border: 1.5px solid transparent;
+    border-radius: 12px;
     box-sizing: border-box;
 
-    border: 1px solid transparent;
-
-    border-radius: 10px;
-
-    overflow: hidden;
-
     cursor: pointer;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    transition:
+        transform 0.18s ease,
+        border-color 0.2s ease,
+        background-color 0.25s ease,
+        box-shadow 0.2s ease;
 }
-
-.sewa-unit-card:hover {
-     transform: translateY(-2px);
-    border-color: #B58A4A;
-    box-shadow: 0 4px 12px rgba(173, 126, 70, 0.10);
-}
-
-
-/* AVAILABLE CARD */
 
 .sewa-unit-card.available {
-    background: #E5FBE7;
-
+    background: #E5F8E8;
     border-color: #C8EACC;
 }
 
-
-/* OCCUPIED CARD */
-
 .sewa-unit-card.occupied {
     background: #E6F0FF;
-
     border-color: #CADDF7;
 }
 
+.sewa-unit-card:hover {
+    transform: translateY(-2px);
+    border-color: #B58A4A;
+    box-shadow: 0 6px 16px rgba(173, 126, 70, 0.12);
+}
 
-/* =========================================================
-   UNIT CARD TOP
-   ========================================================= */
+.sewa-unit-card.selected {
+    border-color: #B58A4A;
+    box-shadow: 0 0 0 2px rgba(181, 138, 74, 0.24);
+}
+
+
+/* TOP */
 
 .sewa-unit-card-top {
     width: 100%;
@@ -622,497 +475,356 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
+    gap: 8px;
 }
-
-
-/* UNIT NAME */
 
 .sewa-unit-card-top h3 {
     margin: 0;
 
     color: #29231F;
-
     font-family: var(--font-body);
-    font-size: 14px;
-    font-weight: 500;
-
-    line-height: 1.1;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
 }
-
-
-/* CONSOLE */
 
 .sewa-unit-card-top p {
-    margin: 5px 0 0;
+    margin: 4px 0 0;
 
-    color: #665E56;
-
+    color: #6F675F;
     font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 400;
-
-    line-height: 1.1;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
 }
-
-
-/* =========================================================
-   PC ICON
-   ========================================================= */
 
 .sewa-unit-console-icon {
-    width: 17px;
-    height: 17px;
-
+    width: 22px;
+    height: 22px;
     display: block;
-
     flex-shrink: 0;
-
     object-fit: contain;
-
-    /* tetap mempertahankan warna asli */
 }
 
 
-/* =========================================================
-   UNIT STATUS
-   ========================================================= */
+/* STATUS BADGE */
 
 .sewa-unit-status {
-    margin-top: 6px;
-
     width: max-content;
-
-    min-height: 19px;
+    min-height: 24px;
 
     display: inline-flex;
     align-items: center;
+    gap: 6px;
 
-    gap: 5px;
-
-    padding: 2px 7px;
-
-    border-radius: 8px;
-
-    color: #111111;
+    padding: 4px 10px;
+    border-radius: 999px;
 
     font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 400;
-
+    font-size: 11px;
+    font-weight: 600;
     line-height: 1;
 }
 
-
-/* AVAILABLE STATUS */
-
 .sewa-unit-status.available {
     background: #CFF3D4;
+    color: #227342;
 }
-
-
-/* OCCUPIED STATUS */
 
 .sewa-unit-status.occupied {
     background: #CFE2FF;
+    color: #2563C2;
 }
-
-
-/* STATUS DOT DI DALAM CARD */
 
 .sewa-unit-status .sewa-status-dot {
     width: 7px;
     height: 7px;
-
-    background: #111111;
 }
 
 
-/* =========================================================
-   UNIT FOOTER
-   ========================================================= */
+/* FOOTER (TIMER + LIHAT DETAIL) */
 
 .sewa-unit-footer {
     width: 100%;
 
-    min-height: 42px;
-
     display: flex;
     flex-direction: column;
-
     align-items: stretch;
-    justify-content: flex-end;
+    gap: 8px;
+}
 
-    gap: 6px;
-     margin-top: 6px;
-
-    color: #655D55;
-
+.sewa-unit-timer {
+    color: #5C544D;
     font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 400;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.3px;
+}
 
-    line-height: 1;
+.sewa-unit-card.occupied .sewa-unit-timer {
+    color: #2563C2;
 }
 
 
-
-/* =========================================================
-   DETAIL BUTTON
-   ========================================================= */
+/* DETAIL BUTTON */
 
 .sewa-unit-detail-button {
     width: 100%;
-    height: 24px;
+    height: 32px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    padding: 0 9px;
-
+    padding: 0 11px;
     box-sizing: border-box;
 
-    border: none;
-    border-radius: 7px;
+    border: 1px solid transparent;
+    border-radius: 8px;
 
     color: #29231F;
-
     font-family: var(--font-body);
-    font-size: 8px;
-    font-weight: 500;
-
+    font-size: 11px;
+    font-weight: 600;
     line-height: 1;
+    text-decoration: none;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.15s ease;
 }
-
-
-/* AVAILABLE BUTTON */
 
 .sewa-unit-detail-button.available {
     background: #CFF3D4;
+    border-color: #B6E6BE;
+    color: #1F5E38;
 }
-
-
-/* OCCUPIED BUTTON */
 
 .sewa-unit-detail-button.occupied {
     background: #CFE2FF;
+    border-color: #B4D2FC;
+    color: #1E4F9A;
 }
 
-
-/* HOVER */
-
 .sewa-unit-detail-button:hover {
-    filter: brightness(0.97);
-
+    filter: brightness(0.96);
     transform: translateY(-1px);
 }
 
-
-/* ARROW */
 .sewa-unit-detail-button img {
-    width: 9px;
-    height: 9px;
-
+    width: 10px;
+    height: 10px;
     display: block;
-
     flex-shrink: 0;
-
     object-fit: contain;
-
     transform: rotate(-90deg);
 }
 
 
 /* =========================================================
-   UNIT DETAIL PANEL
-   ========================================================= */
-
-/* =========================================================
-   UNIT DETAIL / UNIT DIPILIH
+   PANEL UNIT DIPILIH (KANAN)
    ========================================================= */
 
 .sewa-unit-detail {
-    width: 240px;
-    min-height: 250px;
-
-    padding: 14px;
-
-    box-sizing: border-box;
+    width: 100%;
+    padding: 20px;
 
     background: #FFFEFA;
-
     border: 1px solid #E5DCD0;
-    border-radius: 10px;
+    border-radius: 12px;
+    box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
-
-    justify-self: end;
 }
-
-
-/* =========================================================
-   HEADER
-   ========================================================= */
 
 .sewa-detail-header {
     width: 100%;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
 
     display: flex;
     align-items: center;
+    justify-content: space-between;
 
-    margin-bottom: 9px;
+    border-bottom: 1px solid #EEE6DB;
 }
 
 .sewa-detail-badge {
-    color: #29231F;
-
+    color: #8D857D;
     font-family: var(--font-body);
-    font-size: 8px;
-    font-weight: 500;
-
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
     line-height: 1.2;
 }
 
-
-/* =========================================================
-   CONTENT
-   ========================================================= */
-
 .sewa-detail-content {
     width: 100%;
-
     display: flex;
     flex-direction: column;
-
     box-sizing: border-box;
 }
 
-
-/* ICON PC */
-
 .sewa-detail-console-icon {
-    width: 18px;
-    height: 18px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    margin-bottom: 14px;
 
-    margin-bottom: 7px;
-
+    background: #F5EBDD;
+    border-radius: 12px;
+    box-sizing: border-box;
     object-fit: contain;
-
-    /* warna #B99053 */
-    filter:
-        brightness(0)
-        saturate(100%)
-        invert(64%)
-        sepia(29%)
-        saturate(690%)
-        hue-rotate(356deg)
-        brightness(91%)
-        contrast(86%);
 }
-
-
-/* TV 02 */
 
 .sewa-detail-content h2 {
     margin: 0;
 
     color: #29231F;
-
     font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 600;
-
+    font-size: 22px;
+    font-weight: 700;
     line-height: 1.2;
 }
-
-
-/* PS 4 */
 
 .sewa-detail-console {
-    margin: 4px 0 0;
+    margin: 6px 0 0;
 
-    color: #8D857D;
-
+    color: #5C544D;
     font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 400;
-
-    line-height: 1.2;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
 }
-
-
-/* RUANGAN */
 
 .sewa-detail-room {
-    margin: 2px 0 0;
+    margin: 3px 0 0;
 
     color: #8D857D;
-
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 400;
-
-    line-height: 1.2;
+    line-height: 1.3;
 }
 
 
-/* =========================================================
-   STATUS
-   ========================================================= */
+/* STATUS DI PANEL UNIT DIPILIH */
 
 .sewa-detail-status {
     width: 100%;
-    height: 42px;
+    height: 46px;
 
-    margin-top: 10px;
-
-    padding: 0 10px;
-
+    margin-top: 18px;
+    padding: 0 14px;
     box-sizing: border-box;
 
     display: flex;
     align-items: center;
+    gap: 9px;
 
-    gap: 7px;
-
-    border-radius: 7px;
+    border: 1px solid transparent;
+    border-radius: 10px;
 }
 
 .sewa-detail-status.available {
-    background: #E5FBE7;
+    background: #E5F8E8;
+    border-color: #C8EACC;
 }
 
-
-/* DOT STATUS */
+.sewa-detail-status.occupied {
+    background: #E6F0FF;
+    border-color: #CADDF7;
+}
 
 .sewa-detail-status .sewa-status-dot {
-    width: 8px;
-    height: 8px;
-
-    flex-shrink: 0;
-
-    background: transparent;
-
-    border: 1.5px solid #111111;
-
-    border-radius: 50%;
-
-    box-sizing: border-box;
+    width: 9px;
+    height: 9px;
 }
 
 .sewa-detail-status span:last-child {
-    color: #29231F;
-
     font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 500;
-
+    font-size: 13px;
+    font-weight: 600;
     line-height: 1;
 }
 
+.sewa-detail-status.available span:last-child {
+    color: #227342;
+}
 
-/* =========================================================
-   TIMER
-   ========================================================= */
-
-.sewa-detail-time {
-    margin: 8px 0 0;
-
-    color: #655D55;
-
-    font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 400;
-
-    line-height: 1.2;
+.sewa-detail-status.occupied span:last-child {
+    color: #2563C2;
 }
 
 
-/* =========================================================
-   BUTTON
-   ========================================================= */
+/* TIMER DI PANEL UNIT DIPILIH */
+
+.sewa-detail-time {
+    margin: 12px 0 0;
+    padding: 12px 14px;
+
+    background: #FBF7F1;
+    border: 1px solid #EEE6DB;
+    border-radius: 10px;
+
+    color: #5C544D;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+}
+
+.sewa-detail-time.is-running {
+    color: #2563C2;
+    background: #F2F7FF;
+    border-color: #D6E6FD;
+}
+
+
+/* BUTTON PROSES SEWA BARU */
 
 .sewa-new-button {
     width: 100%;
-    height: 36px;
+    height: 44px;
 
-    margin-top: auto;
-
-    padding: 0 10px;
-
+    margin-top: 18px;
+    padding: 0 14px;
     box-sizing: border-box;
 
     border: none;
-    border-radius: 7px;
-
+    border-radius: 10px;
     background: #B58A4A;
 
     color: #FFFFFF;
-
     font-family: var(--font-body);
-    font-size: 9px;
+    font-size: 13px;
     font-weight: 600;
-
     line-height: 1;
+    text-decoration: none;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     cursor: pointer;
-
     transition:
         background-color 0.2s ease,
-        transform 0.2s ease;
+        transform 0.18s ease;
 }
 
 .sewa-new-button:hover {
     background: #98703B;
-
     transform: translateY(-1px);
 }
 
-
-/* Jarak header → isi */
-.sewa-detail-header {
-    margin-bottom: 14px;
-}
-
-/* Jarak icon PC → TV 02 */
-.sewa-detail-console-icon {
-    margin-bottom: 10px;
-}
-
-/* Jarak TV 02 → PS 4 */
-.sewa-detail-console {
-    margin-top: 5px;
-}
-
-/* Jarak PS 4 → Ruangan 1 */
-.sewa-detail-room {
-    margin-top: 3px;
-}
-
-/* Jarak informasi unit → status */
-.sewa-detail-status {
-    margin-top: 14px;
-}
-
-/* Jarak status → timer */
-.sewa-detail-time {
-    margin-top: 10px;
-}
-
-/* Jarak timer → tombol */
-.sewa-new-button {
-    margin-top: 16px;
-}
-
-
-/* =========================================================
-   SEWA TERBARU
-   ========================================================= */
 
 /* =========================================================
    SEWA TERBARU
@@ -1122,45 +834,33 @@
     width: 100%;
     box-sizing: border-box;
 
-    margin-top: 20px;
     background: #FFFEFA;
-
     border: 1px solid #E5DCD0;
-    border-radius: 10px;
-
+    border-radius: 12px;
     overflow: hidden;
-    transform: translateY(-25px);
 }
-
-
-/* =========================================================
-   HEADER
-   ========================================================= */
 
 .sewa-recent-header {
     width: 100%;
-    min-height: 54px;
+    min-height: 58px;
 
-    padding: 0 18px;
-
+    padding: 0 22px;
     display: flex;
     align-items: center;
-
     box-sizing: border-box;
 
-    border-bottom: 1px solid #E8DED1;
+    border-bottom: 1px solid #EEE6DB;
 }
 
 .sewa-recent-title {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
 }
 
 .sewa-recent-title img {
-    width: 18px;
-    height: 18px;
-
+    width: 22px;
+    height: 22px;
     display: block;
     object-fit: contain;
 }
@@ -1169,135 +869,103 @@
     margin: 0;
 
     color: #29231F;
-
     font-family: var(--font-body);
-    font-size: 14px;
-    font-weight: 500;
-
+    font-size: 16px;
+    font-weight: 600;
     line-height: 1.2;
 }
 
-
-/* =========================================================
-   TABLE WRAPPER
-   ========================================================= */
-
 .sewa-table-wrapper {
     width: 100%;
-    padding: 16px 16px 16px;
-
+    padding: 18px 22px 22px;
     box-sizing: border-box;
+    overflow-x: auto;
 }
-
-
-/* =========================================================
-   TABLE
-   ========================================================= */
 
 .sewa-table {
     width: 100%;
-
     border-collapse: separate;
     border-spacing: 0;
-
     overflow: hidden;
 
     border: 1px solid #E5DCD0;
     border-radius: 10px;
 
     color: #29231F;
-
     font-family: var(--font-body);
-    font-size: 14px;
+    font-size: 13px;
 }
 
-
-/* =========================================================
-   TABLE HEADER
-   ========================================================= */
-
 .sewa-table thead th {
-    height: 45px;
+    height: 46px;
+    padding: 0 14px;
 
-    padding: 0 10px;
-
-    color: #29231F;
-
+    color: #5C544D;
     font-family: var(--font-body);
-    font-size: 14px;
-    font-weight: 500;
-
+    font-size: 13px;
+    font-weight: 600;
     text-align: center;
     vertical-align: middle;
 
     background: #FBF7F1;
-
     border-bottom: 1px solid #E5DCD0;
+    white-space: nowrap;
 }
 
-
-/* =========================================================
-   TABLE BODY
-   ========================================================= */
-
 .sewa-table tbody td {
-    height: 48px;
-
-    padding: 0 10px;
+    height: 52px;
+    padding: 0 14px;
 
     color: #29231F;
-
     font-family: var(--font-body);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
-
     text-align: center;
     vertical-align: middle;
 
-    border-bottom: 1px solid #E8DED1;
+    border-bottom: 1px solid #EEE6DB;
 }
 
-
-/* Hapus border pada baris terakhir */
+.sewa-table tbody tr:hover td {
+    background: #FDFBF7;
+}
 
 .sewa-table tbody tr:last-child td {
     border-bottom: none;
 }
 
 
-/* =========================================================
-   STATUS
-   ========================================================= */
+/* STATUS BADGE TABEL */
 
 .sewa-table-status {
-    min-width: 48px;
-    height: 24px;
-
-    padding: 0 9px;
+    min-width: 82px;
+    height: 28px;
+    padding: 0 12px;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     box-sizing: border-box;
 
-    border-radius: 6px;
+    border-radius: 999px;
 
     font-family: var(--font-body);
     font-size: 12px;
-    font-weight: 500;
-
+    font-weight: 600;
     line-height: 1;
+    white-space: nowrap;
 }
 
 .sewa-table-status.active {
     color: #27864D;
     background: #E5F6E8;
+    border: 1px solid #C6EBCB;
 }
 
 .sewa-table-status.ended {
-    color: #756C63;
-    background: #F0ECE7;
+    color: #B83A3A;
+    background: #FDE8E8;
+    border: 1px solid #F6CACA;
 }
 
 
@@ -1305,38 +973,43 @@
    RESPONSIVE
    ========================================================= */
 
-@media (max-width: 1200px) {
+@media (max-width: 1280px) {
 
-    .sewa-ps-content {
-        max-width: none;
+    .sewa-unit-layout {
+        grid-template-columns: minmax(0, 1fr) 265px;
+        gap: 16px;
     }
 
     .sewa-unit-grid {
-        grid-template-columns:
-            repeat(3, 180px);
+        gap: 12px;
+        padding: 16px;
     }
 
-    .sewa-unit-layout {
-        grid-template-columns: minmax(0, 1fr) 180px;
+    .sewa-unit-card {
+        padding: 13px;
+        min-height: 156px;
     }
 
 }
 
+@media (max-width: 1100px) {
+
+    .sewa-unit-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
 
 @media (max-width: 950px) {
 
     .sewa-page-heading {
         flex-direction: column;
-
-        gap: 15px;
-    }
-
-    .sewa-date-time {
-        margin-top: 0;
+        align-items: flex-start;
+        gap: 14px;
     }
 
     .sewa-summary {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .sewa-summary-income {
@@ -1347,30 +1020,16 @@
         grid-template-columns: 1fr;
     }
 
-    .sewa-unit-detail {
-        width: 100%;
-    }
-
     .sewa-unit-grid {
-        grid-template-columns:
-            repeat(3, 180px);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
 }
 
-
 @media (max-width: 700px) {
 
-    .sewa-page-heading {
-        padding-top: 20px;
-    }
-
     .sewa-page-title-text h1 {
-        font-size: 19px;
-    }
-
-    .sewa-page-title-text p {
-        font-size: 11px;
+        font-size: 20px;
     }
 
     .sewa-page-title-icon {
@@ -1395,19 +1054,20 @@
     }
 
     .sewa-unit-grid {
-        grid-template-columns:
-            repeat(2, 180px);
-        justify-content: center;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sewa-panel-header {
+        padding: 12px 16px;
+        flex-wrap: wrap;
     }
 
 }
 
-
-@media (max-width: 430px) {
+@media (max-width: 480px) {
 
     .sewa-unit-grid {
-        grid-template-columns: 180px;
-        justify-content: center;
+        grid-template-columns: 1fr;
     }
 
     .sewa-date-time {

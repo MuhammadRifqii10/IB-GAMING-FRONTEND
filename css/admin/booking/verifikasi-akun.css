@@ -722,6 +722,10 @@
    FILTER + SEARCH BAR
    ========================================================= */
 
+/* =========================================================
+   FILTER + SEARCH BAR
+   ========================================================= */
+
 .booking-account-toolbar {
     width: 100%;
 
@@ -735,40 +739,55 @@
 }
 
 
-/* Bagian kiri button filter */
+/* =========================================================
+   BAGIAN FILTER
+   ========================================================= */
+
 .booking-account-filters {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
 
     flex-shrink: 0;
+
+    min-height: 48px;
 }
 
 
-/* Button filter */
-.booking-account-filter {
-    height: 32px;
+/* =========================================================
+   BUTTON FILTER
+   ========================================================= */
+
+.booking-account-filters .booking-account-filter {
+    min-width: auto;
+    width: auto;
+    height: 42px;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    padding: 0 12px;
+    gap: 6px;
+
+    padding: 0 16px;
+
+    margin: 0;
 
     border: none;
-    border-radius: 5px;
+    border-radius: 7px;
 
     background: transparent;
 
     color: #000000;
 
     font-family: var(--font-body);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 400;
 
     line-height: 1;
-
     white-space: nowrap;
+
+    box-sizing: border-box;
 
     cursor: pointer;
 
@@ -778,18 +797,30 @@
 }
 
 
-/* Button SEMUA - ACTIVE */
-.booking-account-filter.active {
-    min-width: 64px;
+/* =========================================================
+   BUTTON AKTIF
+   ========================================================= */
+
+.booking-account-filters .booking-account-filter.active {
+    min-width: 0;
+    height: 42px;
+
+    padding: 0 16px;
 
     background: #B99053;
-
     color: #FFFFFF;
+
+    border-radius: 7px;
+
+    box-sizing: border-box;
 }
 
 
-/* Hover button selain active */
-.booking-account-filter:not(.active):hover {
+/* =========================================================
+   HOVER BUTTON NON-AKTIF
+   ========================================================= */
+
+.booking-account-filters .booking-account-filter:not(.active):hover {
     background: rgba(185, 144, 83, 0.10);
 }
 
@@ -798,16 +829,18 @@
    ANGKA PADA FILTER
    ========================================================= */
 
-.booking-account-filter-count {
-    min-width: 20px;
-    width: 20px;
-    height: 20px;
+.booking-account-filters .booking-account-filter-count {
+    min-width: 22px;
+    width: 22px;
+    height: 22px;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    margin-left: 5px;
+    flex-shrink: 0;
+
+    margin-left: 3px;
 
     border-radius: 5px;
 
@@ -819,7 +852,7 @@
 }
 
 
-/* Angka Menunggu Verifikasi */
+/* Angka Menunggu */
 .booking-account-filter.pending
 .booking-account-filter-count {
     background: #FFF4E5;
@@ -1104,4 +1137,84 @@
     border-color: #B99053;
 
     color: #FFFFFF;
+}
+
+
+/* =========================================================
+   EMPTY STATE ROW (HASIL FILTER / SEARCH KOSONG)
+   ========================================================= */
+
+.booking-account-table tbody tr.booking-account-empty-row:hover {
+    background: transparent;
+}
+
+.booking-account-table tbody tr.booking-account-empty-row td {
+    width: auto;
+    height: auto;
+    padding: 36px 16px;
+    text-align: center;
+    color: #8D857D;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE (<= 768px) — DESKTOP SAFE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .booking-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .booking-tabs,
+    .booking-account-tabs {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .booking-tabs::-webkit-scrollbar,
+    .booking-account-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .booking-tab,
+    .booking-account-tab {
+        flex-shrink: 0;
+        min-height: 40px;
+        white-space: nowrap;
+    }
+
+    .booking-account-search-wrapper,
+    .booking-account-search {
+        width: 100% !important;
+        max-width: 100%;
+    }
+
+    .booking-account-table-wrapper {
+        padding: 12px;
+        overflow-x: visible;
+    }
+
+    .booking-account-table tbody tr {
+        height: auto !important;
+    }
+
+    .booking-account-action {
+        min-height: 40px;
+        padding: 0 16px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .booking-summary-grid {
+        grid-template-columns: 1fr;
+    }
 }

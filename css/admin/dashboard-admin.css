@@ -152,199 +152,114 @@
 
 /* =========================================================
    MAIN DASHBOARD GRID
+   Kolom kiri  : Status Unit PlayStation (utama)
+   Kolom kanan : Aktivitas Terbaru + Quick Actions
 ========================================================= */
 
 .dashboard-grid {
-    width: max-content;
+    width: 100%;
 
     display: grid;
-    grid-template-columns: 845px 300px;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 18px;
 
-    gap: 14px;
-
-    align-items: start;
+    /* Kedua kolom memiliki tinggi yang sama */
+    align-items: stretch;
 }
 
 .dashboard-panel {
     background: #FFFEFA;
     border: 1px solid #E8DED1;
-    border-radius: 11px;
+    border-radius: 12px;
+    box-sizing: border-box;
 }
 
 
 /* =========================================================
-   PANEL HEADER
+   PANEL HEADER (BERSAMA)
 ========================================================= */
 
-.panel-header {
-    min-height: 42px;
+.dashboard-grid .panel-header {
+    height: 60px;
+    min-height: 60px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 12px;
+    gap: 12px;
+
+    padding: 0 20px;
+
     border-bottom: 1px solid #EEE6DB;
+    box-sizing: border-box;
 }
 
-.panel-title-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-
-.panel-title-wrapper h2 {
-    margin: 0;
-    color: #3A332D;
-    font-family: var(--font-body);
-    font-size: 9px;
-    font-weight: 600;
-    line-height: 1.2;
-}
-
-.activity-panel .panel-title-icon {
-    width: 18px;
-    height: 18px;
-    display: block;
-    object-fit: contain;
-}
-
-.panel-title-symbol {
-    width: 13px;
-    height: 13px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #B58A4A;
-    font-family: var(--font-body);
-    font-size: 11px;
-}
-
-
-/* =========================================================
-   UNIT LEGEND
-========================================================= */
-
-.unit-legend {
+.dashboard-grid .panel-title-wrapper {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: #817970;
+.dashboard-grid .panel-title-icon {
+    width: 22px;
+    height: 22px;
+    display: block;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.dashboard-grid .panel-title-wrapper h2 {
+    margin: 0;
+
+    color: #29231F;
     font-family: var(--font-body);
-    font-size: 7px;
-    white-space: nowrap;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
 }
 
-.legend-dot {
-    width: 5px;
-    height: 5px;
-    display: inline-block;
-    border-radius: 50%;
-}
-
-.legend-dot.available {
-    background: #37B66A;
-}
-
-.legend-dot.occupied {
-    background: #4D8DE8;
-}
-
-.legend-dot.maintenance {
-    background: #E5AE45;
-}
-
-
-/* =========================================================
-   UNIT GRID
-========================================================= */
 
 /* =========================================================
    STATUS UNIT PLAYSTATION
 ========================================================= */
 
 .unit-panel {
-    width: 845px;
-    height: 525px;
-    min-width: 845px;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
     overflow: hidden;
 }
 
 
-/* =========================================================
-   PANEL HEADER
-========================================================= */
-
-.unit-panel .panel-header {
-    height: 52px;
-    min-height: 52px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 0 16px;
-
-    border-bottom: 1px solid #EEE6DB;
-}
-
-
-/* Judul Status Unit PlayStation */
-
-.unit-panel .panel-title-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-
-.unit-panel .panel-title-icon {
-    width: 15px;
-    height: 15px;
-    object-fit: contain;
-}
-
-.unit-panel .panel-title-wrapper h2 {
-    margin: 0;
-
-    color: #29231F;
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.2;
-}
-
-
-/* =========================================================
-   LEGEND
-========================================================= */
+/* Legend */
 
 .unit-panel .unit-legend {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 18px;
 }
 
 .unit-panel .legend-item {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 7px;
 
     color: #29231F;
     font-family: var(--font-body);
-    font-size: 8px;
-    font-weight: 400;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
 
     white-space: nowrap;
 }
 
 .unit-panel .legend-dot {
-    width: 7px;
-    height: 7px;
+    width: 10px;
+    height: 10px;
     display: inline-block;
+    flex-shrink: 0;
     border-radius: 50%;
 }
 
@@ -356,60 +271,40 @@
     background: #4B8BEA;
 }
 
-.unit-panel .legend-dot.maintenance {
-    background: #E5A82F;
-}
 
-
-/* =========================================================
-   UNIT GRID
-========================================================= */
+/* Grid unit: 4 kolom x 4 baris, mengisi lebar & tinggi panel */
 
 .unit-panel .unit-grid {
-    width: 100%;
+    flex: 1;
 
     display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(118px, 1fr));
+    gap: 14px;
 
-    /* 4 kolom dengan ukuran TETAP */
-    grid-template-columns: repeat(4, 180px);
-
-    /* 4 baris dengan ukuran TETAP */
-    grid-template-rows: repeat(4, 90px);
-
-    column-gap: 10px;
-    row-gap: 10px;
-
-    padding: 14px 12px;
-
-    align-content: start;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
 
-/* =========================================================
-   UNIT CARD
-========================================================= */
+/* Card unit */
 
 .unit-panel .unit-card {
-    width: 180px;
-    height: 90px;
-    min-width: 180px;
-    min-height: 90px;
+    min-width: 0;
 
-    padding: 11px 11px 8px;
-
-    border-width: 1px;
-    border-style: solid;
-    border-radius: 10px;
+    padding: 16px 18px;
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 12px;
+
     box-sizing: border-box;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
-
-
-/* Warna card */
 
 .unit-panel .unit-card.available {
     background: #E5F8E8;
@@ -421,80 +316,55 @@
     border-color: #CADDF7;
 }
 
-.unit-panel .unit-card.maintenance {
-    background: #FFF5DD;
-    border-color: #F1DDAA;
-}
 
-
-/* =========================================================
-   NAMA TV
-========================================================= */
+/* Nama TV */
 
 .unit-panel .unit-name {
     margin: 0;
 
     color: #29231F;
-
     font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 600;
-
+    font-size: 16px;
+    font-weight: 700;
     line-height: 1.2;
 }
 
 
-/* =========================================================
-   JENIS PLAYSTATION
-========================================================= */
+/* Jenis console */
 
 .unit-panel .unit-console {
-    margin: 2px 0 0;
+    margin: 3px 0 0;
 
-    color: #29231F;
-
+    color: #6F675F;
     font-family: var(--font-body);
-    font-size: 8px;
-    font-weight: 400;
-
+    font-size: 12px;
+    font-weight: 500;
     line-height: 1.2;
 }
 
 
-/* =========================================================
-   STATUS
-========================================================= */
+/* Status */
 
 .unit-panel .unit-status {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 7px;
 
-    margin-top: 5px;
+    margin-top: 10px;
 
     color: #29231F;
-
     font-family: var(--font-body);
-    font-size: 8px;
-    font-weight: 400;
-
+    font-size: 12px;
+    font-weight: 500;
     line-height: 1.2;
 }
 
-
-/* Titik status */
-
 .unit-panel .unit-status-dot {
-    width: 6px;
-    height: 6px;
-
+    width: 9px;
+    height: 9px;
     flex-shrink: 0;
-
     border-radius: 50%;
 }
-
-
-/* Warna titik */
 
 .unit-panel .unit-card.available .unit-status-dot {
     background: #35B968;
@@ -504,84 +374,42 @@
     background: #4B8BEA;
 }
 
-.unit-panel .unit-card.maintenance .unit-status-dot {
-    background: #E5A82F;
-}
 
-
-/* =========================================================
-   BAGIAN WAKTU / FOOTER CARD
-========================================================= */
+/* Footer card: hanya timer / tanda "-" (tanpa arrow) */
 
 .unit-panel .unit-footer {
-    width: 100%;
-    height: 15px;
-
-    margin-top: 5px;
+    margin-top: 8px;
 
     display: flex;
     align-items: center;
-    justify-content: space-between;
 
     color: #29231F;
-
     font-family: var(--font-body);
-    font-size: 8px;
-    font-weight: 400;
-    line-height: 1;
-
-    box-sizing: border-box;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
 }
 
-/* =========================================================
-   BUTTON / ARROW DI CARD
-========================================================= */
-
-.unit-panel .unit-arrow {
-    width: 12px;
-    height: 12px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 0;
-    margin: 0;
-
-    border: 1px solid #29231F;
-    border-radius: 50%;
-
-    flex-shrink: 0;
-    box-sizing: border-box;
+.unit-panel .unit-timer {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.3px;
 }
 
-.unit-panel .unit-arrow img {
-    width: 6px;
-    height: 6px;
-
-    display: block;
-    object-fit: contain;
-
-    margin: 0;
-    transform: rotate(-90deg);
+.unit-panel .unit-card.occupied .unit-timer {
+    color: #2F6FD0;
 }
 
-
-/* =========================================================
-   RIGHT COLUMN
-========================================================= */
 
 /* =========================================================
    RIGHT COLUMN
 ========================================================= */
 
 .dashboard-side-column {
-    width: 300px;
-    min-width: 300px;
+    min-width: 0;
 
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 18px;
 }
 
 
@@ -590,104 +418,49 @@
 ========================================================= */
 
 .activity-panel {
-    width: 300px;
+    width: 100%;
     overflow: hidden;
 }
 
-
-/* Header */
-
-.activity-panel .panel-header {
-    min-height: 52px;
-    height: 52px;
-
-    padding: 0 15px;
-
-    display: flex;
-    align-items: center;
-
-    border-bottom: 1px solid #EEE6DB;
-}
-
-.activity-panel .panel-title-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-
-
-.activity-panel .panel-title-symbol {
-    width: 18px;
-    height: 18px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: #B58A4A;
-    font-size: 16px;
-}
-
-.activity-panel .panel-title-wrapper h2 {
-    margin: 0;
-
-    color: #29231F;
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 600;
-}
-
-
-/* List */
-
 .activity-list {
-    padding: 3px 14px 6px;
+    padding: 4px 20px 8px;
 }
-
-
-/* Item */
 
 .activity-item {
-    min-height: 58px;
+    min-height: 74px;
+    padding: 12px 0;
 
     display: grid;
-    grid-template-columns: 30px minmax(0, 1fr) auto;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
     align-items: center;
-
-    gap: 9px;
+    gap: 14px;
 
     border-bottom: 1px solid #EEE6DB;
+    box-sizing: border-box;
 }
 
 .activity-item:last-child {
     border-bottom: none;
 }
 
-
-/* Icon */
-
 .activity-icon {
-    width: 30px;
-    height: 30px;
+    width: 42px;
+    height: 42px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     background: #F6EFE5;
-    border-radius: 9px;
+    border-radius: 11px;
 }
 
 .activity-icon img {
-    width: 14px;
-    height: 14px;
-
+    width: 21px;
+    height: 21px;
     display: block;
     object-fit: contain;
 }
-
-
-/* Text */
 
 .activity-content {
     min-width: 0;
@@ -696,41 +469,37 @@
 .activity-title {
     margin: 0;
 
-    overflow: hidden;
-
     color: #29231F;
     font-family: var(--font-body);
-    font-size: 9px;
-    font-weight: 500;
-    line-height: 1.3;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
 
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    /* Teks boleh turun baris, tidak dipotong */
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .activity-time {
-    margin: 3px 0 0;
+    margin: 4px 0 0;
 
     color: #8D857D;
     font-family: var(--font-body);
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 400;
-    line-height: 1.2;
+    line-height: 1.3;
 }
 
-
-/* Status */
-
 .activity-status {
-    padding: 4px 7px;
+    padding: 6px 11px;
 
-    border-radius: 5px;
+    border-radius: 6px;
 
     font-family: var(--font-body);
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 600;
-
     line-height: 1;
+    white-space: nowrap;
 }
 
 .activity-status.success {
@@ -748,80 +517,42 @@
    QUICK ACTIONS
 ========================================================= */
 
-.quick-actions-panel .panel-title-icon {
-    width: 18px;
-    height: 18px;
-
-    display: block;
-    object-fit: contain;
-}
-
-
-/* Header */
-
-.quick-actions-panel .panel-header {
-    min-height: 52px;
-    height: 52px;
-
-    padding: 0 15px;
+.quick-actions-panel {
+    width: 100%;
+    flex: 1;
 
     display: flex;
-    align-items: center;
-
-    border-bottom: 1px solid #EEE6DB;
+    flex-direction: column;
 }
-
-.quick-actions-panel .panel-title-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-
-.quick-actions-panel .panel-title-symbol {
-    width: 15px;
-    height: 15px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: #B58A4A;
-    font-size: 13px;
-}
-
-.quick-actions-panel .panel-title-wrapper h2 {
-    margin: 0;
-
-    color: #29231F;
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 600;
-}
-
-
-/* Grid */
 
 .quick-actions-grid {
+    flex: 1;
+
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    padding: 11px 13px 13px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(92px, 1fr);
+    gap: 12px;
+
+    padding: 16px 20px 20px;
 }
 
 .quick-action {
-    min-height: 66px;
-
     position: relative;
 
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     justify-content: center;
+    gap: 10px;
 
-    padding: 9px 28px 9px 12px;
+    padding: 14px 34px 14px 16px;
 
     background: #FFFCF7;
     border: 1px solid #E8DED1;
-    border-radius: 8px;
+    border-radius: 10px;
+    box-sizing: border-box;
+
+    text-decoration: none;
 
     transition:
         background-color 0.2s ease,
@@ -835,60 +566,55 @@
     transform: translateY(-1px);
 }
 
-
-/* Icon masing-masing action */
-
 .quick-action img {
-    width: 18px;
-    height: 18px;
-
-    margin-bottom: 7px;
-
+    width: 26px;
+    height: 26px;
     display: block;
     object-fit: contain;
 }
 
-
-/* Nama action */
-
 .quick-action span {
     color: #29231F;
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.25;
 }
 
-
-/* Panah kanan */
+/* Panah kanan navigasi */
 
 .quick-action strong {
     position: absolute;
-
-    right: 10px;
+    right: 14px;
     top: 50%;
-
     transform: translateY(-50%);
 
     color: #B58A4A;
     font-family: var(--font-body);
-    font-size: 15px;
+    font-size: 20px;
     font-weight: 400;
+    line-height: 1;
 }
 
 
 /* =========================================================
-   RESPONSIVE
+   RESPONSIVE (layar desktop lebih sempit)
 ========================================================= */
 
 @media (max-width: 1200px) {
 
     .dashboard-grid {
-        grid-template-columns: minmax(0, 1fr) 225px;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 14px;
     }
 
-    .unit-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    .unit-panel .unit-grid {
+        gap: 10px;
+        padding: 16px;
+    }
+
+    .unit-panel .unit-card {
+        padding: 14px;
     }
 
     .dashboard-summary {
@@ -909,10 +635,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .unit-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
 }
 
 
@@ -930,16 +652,15 @@
         grid-template-columns: 1fr;
     }
 
-    .unit-grid {
+    .unit-panel .unit-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .unit-legend {
-        gap: 6px;
-    }
-
-    .legend-item {
-        font-size: 6px;
+    .unit-panel .panel-header {
+        height: auto;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        flex-wrap: wrap;
     }
 
 }
@@ -953,15 +674,6 @@
 
     .summary-card {
         min-height: 64px;
-    }
-
-    .unit-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .panel-header {
-        padding-left: 10px;
-        padding-right: 10px;
     }
 
 }

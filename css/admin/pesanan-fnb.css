@@ -107,25 +107,26 @@
     width: 100%;
 
     display: flex;
-    align-items: flex-end;
+    align-items: center;
+    gap: 32px;
 
-    gap: 40px;
-
+    min-height: 44px;
     margin-bottom: 16px;
-
     padding-left: 2px;
+    overflow: visible;
 }
 
 .pesanan-fnb-tab {
     position: relative;
 
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 7px;
 
-    height: 38px;
-
-    padding: 0 2px;
+    min-height: 40px;
+    padding: 0 4px;
+    box-sizing: border-box;
 
     color: #29231F;
 
@@ -151,9 +152,9 @@
     left: 0;
     right: 0;
 
-    bottom: -1px;
+    bottom: 0;
 
-    height: 1px;
+    height: 2px;
 
     background: transparent;
 
@@ -167,10 +168,52 @@
 
 .pesanan-fnb-tab.active {
     color: #B58A4A;
+    font-weight: 500;
 }
 
 .pesanan-fnb-tab.active::after {
     background: #B58A4A;
+}
+
+
+/* BADGE JUMLAH TAB */
+
+.pesanan-tab-count {
+    min-width: 22px;
+    height: 20px;
+    padding: 0 6px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+
+    border-radius: 5px;
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.pesanan-tab-count.count-all {
+    background: #F3E8DF;
+    color: #98703B;
+}
+
+.pesanan-tab-count.count-baru {
+    background: #FFF0C9;
+    color: #B57B17;
+}
+
+.pesanan-tab-count.count-diproses {
+    background: #DCEAFF;
+    color: #3671C9;
+}
+
+.pesanan-tab-count.count-selesai {
+    background: #E5F6E8;
+    color: #3D9950;
 }
 
 
@@ -606,4 +649,93 @@
 /* PANAH KE KANAN */
 .pagination-arrow-right {
     transform: rotate(-90deg);
+}
+
+
+/* =========================================================
+   PAGINATION DISABLED & EMPTY STATE
+========================================================= */
+
+.pesanan-pagination-button {
+    cursor: pointer;
+}
+
+.pesanan-pagination-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pesanan-pagination-button:disabled:hover {
+    background: #FFFEFC;
+}
+
+.pesanan-fnb-table tbody tr.pesanan-fnb-empty-row td {
+    width: auto;
+    height: auto;
+    padding: 32px 16px;
+    text-align: center;
+    color: #8D857D;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE (<= 768px) — DESKTOP SAFE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .pesanan-fnb-tabs {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+    }
+
+    .pesanan-fnb-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .pesanan-fnb-tab {
+        flex-shrink: 0;
+        min-height: 40px;
+        white-space: nowrap;
+    }
+
+    .pesanan-fnb-toolbar,
+    .pesanan-fnb-filter-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .pesanan-fnb-search-wrapper,
+    .pesanan-fnb-search {
+        width: 100% !important;
+        max-width: 100%;
+    }
+
+    .pesanan-fnb-table-wrapper {
+        padding: 12px;
+        overflow-x: visible;
+    }
+
+    .pesanan-fnb-table tbody tr {
+        height: auto !important;
+    }
+
+    .pesanan-fnb-pagination {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .pesanan-pagination-button {
+        min-width: 40px;
+        height: 40px;
+        font-size: 13px;
+    }
 }

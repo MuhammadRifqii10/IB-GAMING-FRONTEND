@@ -711,12 +711,12 @@
 .form-input-label {
     display: block;
 
-    margin-bottom: 7px;
+    margin-bottom: 8px;
 
     color: #29231f;
 
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
 
     line-height: 1.3;
@@ -735,26 +735,26 @@
 
 
 /* =========================================================
-   INPUT & SELECT
+   INPUT & SELECT (TANGGAL & WAKTU)
    ========================================================= */
 
 .form-input-wrapper input,
 .form-input-wrapper select {
     width: 100%;
-    height: 39px;
+    height: 48px;
 
-    padding: 0 13px;
+    padding: 0 14px;
 
-    border: 1px solid #d8d0c6;
-    border-radius: 7px;
+    border: 1px solid #e2d5c4;
+    border-radius: 10px;
 
-    background: #fffefa;
+    background: #ffffff;
 
-    color: #29231f;
+    color: #2d2a26;
 
     font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 400;
+    font-size: 14px;
+    font-weight: 500;
 
     box-sizing: border-box;
 
@@ -765,30 +765,55 @@
         box-shadow 0.2s ease;
 }
 
+.form-input-wrapper input:hover,
+.form-input-wrapper select:hover {
+    border-color: #c9b396;
+}
 
 .form-input-wrapper input:focus,
 .form-input-wrapper select:focus {
     border-color: #b58a4a;
 
     box-shadow:
-        0 0 0 3px rgba(181, 138, 74, 0.10);
+        0 0 0 3px rgba(181, 138, 74, 0.12);
 }
 
+.form-input-wrapper input.is-invalid {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.10);
+}
 
 .form-input-wrapper select {
     cursor: pointer;
 }
 
-
-.form-input-wrapper input[type="date"] {
+.form-input-wrapper input[type="date"],
+.form-input-wrapper input[type="time"] {
     cursor: pointer;
     color-scheme: light;
 }
 
-
-.form-input-wrapper input[type="date"]::-webkit-calendar-picker-indicator {
+.form-input-wrapper input[type="date"]::-webkit-calendar-picker-indicator,
+.form-input-wrapper input[type="time"]::-webkit-calendar-picker-indicator {
+    width: 18px;
+    height: 18px;
     cursor: pointer;
-    opacity: 0.55;
+    opacity: 0.72;
+    transition: opacity 0.15s ease;
+}
+
+.form-input-wrapper input[type="date"]::-webkit-calendar-picker-indicator:hover,
+.form-input-wrapper input[type="time"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+.booking-validation-message {
+    margin: 7px 0 0;
+    color: #c61d1d;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
 }
 
 
@@ -1073,20 +1098,22 @@
    ========================================================= */
 
 .summary-device-image {
-    width: 76px;
-    height: 60px;
+    width: 84px;
+    height: 84px;
 
-    flex: 0 0 76px;
+    flex: 0 0 84px;
+    padding: 8px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     background: #f8f1e8;
-
-    border-radius: 8px;
+    border: 1px solid #ede3d5;
+    border-radius: 10px;
 
     overflow: hidden;
+    box-sizing: border-box;
 }
 
 
@@ -1103,7 +1130,8 @@
 /* Jangan tampilkan area gambar
    kalau belum ada gambar */
 
-.summary-device-image img[src=""] {
+.summary-device-image img[src=""],
+.summary-device-image img:not([src]) {
     display: none;
 }
 
@@ -1726,25 +1754,25 @@
 }
 
 /* =========================================================
-   TIME INPUT
+   TIME INPUT (konsisten dengan input tanggal)
    ========================================================= */
 
 .form-input-wrapper input[type="time"] {
     width: 100%;
-    height: 39px;
+    height: 48px;
 
-    padding: 0 13px;
+    padding: 0 14px;
 
-    border: 1px solid #d8d0c6;
-    border-radius: 7px;
+    border: 1px solid #e2d5c4;
+    border-radius: 10px;
 
-    background: #fffefa;
+    background: #ffffff;
 
-    color: #29231f;
+    color: #2d2a26;
 
     font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 400;
+    font-size: 14px;
+    font-weight: 500;
 
     box-sizing: border-box;
 
@@ -1759,16 +1787,412 @@
         box-shadow 0.2s ease;
 }
 
+.form-input-wrapper input[type="time"]:hover {
+    border-color: #c9b396;
+}
 
 .form-input-wrapper input[type="time"]:focus {
     border-color: #b58a4a;
 
     box-shadow:
-        0 0 0 3px rgba(181, 138, 74, 0.10);
+        0 0 0 3px rgba(181, 138, 74, 0.12);
+}
+
+.form-input-wrapper input[type="time"]::-webkit-calendar-picker-indicator {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    opacity: 0.72;
 }
 
 
-.form-input-wrapper input[type="time"]::-webkit-calendar-picker-indicator {
+/* =========================================================
+   CUSTOM DATE PICKER & TIME PICKER (IB GAMING)
+   ========================================================= */
+
+.schedule-card {
+    overflow: visible;
+}
+
+.custom-picker-wrapper {
+    position: relative;
+}
+
+.custom-picker-wrapper .custom-picker-input {
+    width: 100%;
+    height: 50px;
+    padding: 0 46px 0 16px;
+
+    border: 1px solid #e2d5c4;
+    border-radius: 10px;
+    background: #ffffff;
+
+    color: #2d2a26;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    box-sizing: border-box;
     cursor: pointer;
-    opacity: 0.55;
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.custom-picker-wrapper .custom-picker-input::placeholder {
+    color: #a39a90;
+    font-weight: 400;
+}
+
+.custom-picker-wrapper .custom-picker-input:hover {
+    border-color: #c9b396;
+}
+
+.custom-picker-wrapper.is-open .custom-picker-input,
+.custom-picker-wrapper .custom-picker-input:focus {
+    border-color: #b58a4a;
+    box-shadow: 0 0 0 3px rgba(181, 138, 74, 0.12);
+}
+
+.custom-picker-wrapper .custom-picker-input.is-invalid {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.10);
+}
+
+.custom-picker-trigger {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 38px;
+    height: 38px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.custom-picker-trigger:hover {
+    background: #fcf4e9;
+}
+
+.custom-picker-trigger img {
+    width: 18px;
+    height: 18px;
+    display: block;
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   CUSTOM CALENDAR DROPDOWN
+   ========================================================= */
+
+.custom-calendar-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 320px;
+    max-width: 100%;
+
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e5d6c3;
+    border-radius: 12px;
+    box-shadow: 0 14px 32px rgba(45, 34, 20, 0.12);
+    box-sizing: border-box;
+    z-index: 40;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0e6d8;
+}
+
+.calendar-month-label {
+    margin: 0;
+    color: #29231f;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.calendar-nav-btn {
+    width: 34px;
+    height: 34px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fcf9f7;
+    border: 1px solid #e5d6c3;
+    border-radius: 8px;
+
+    color: #b58a4a;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.calendar-nav-btn:hover {
+    background: #f5ebdd;
+    border-color: #b58a4a;
+    color: #98703b;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.calendar-weekday {
+    text-align: center;
+    color: #8d857d;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.calendar-day-empty {
+    height: 38px;
+}
+
+.calendar-day {
+    height: 38px;
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: 1.5px solid transparent;
+    border-radius: 9px;
+
+    color: #29231f;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.calendar-day:hover:not(:disabled) {
+    background: #f6ede0;
+    color: #98703b;
+}
+
+.calendar-day.is-today {
+    border-color: #b58a4a;
+    color: #b58a4a;
+    font-weight: 700;
+}
+
+.calendar-day.is-selected {
+    background: #b58a4a;
+    border-color: #b58a4a;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.calendar-day.is-selected:hover {
+    background: #98703b;
+    border-color: #98703b;
+    color: #ffffff;
+}
+
+.calendar-day:disabled,
+.calendar-day.is-disabled {
+    color: #c9c1b7;
+    background: transparent;
+    border-color: transparent;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+/* =========================================================
+   CUSTOM TIME PICKER DROPDOWN
+   ========================================================= */
+
+.custom-time-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 264px;
+    max-width: 100%;
+
+    background: #ffffff;
+    border: 1px solid #e5d6c3;
+    border-radius: 12px;
+    box-shadow: 0 14px 32px rgba(45, 34, 20, 0.12);
+    box-sizing: border-box;
+    overflow: hidden;
+    z-index: 40;
+}
+
+.time-picker-header {
+    padding: 12px 16px;
+    background: #fcf9f7;
+    border-bottom: 1px solid #f0e6d8;
+
+    color: #29231f;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.time-picker-list {
+    max-height: 232px;
+    overflow-y: auto;
+    padding: 10px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+
+.time-option {
+    height: 38px;
+    padding: 0 10px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fcf9f7;
+    border: 1px solid #efe6d8;
+    border-radius: 8px;
+
+    color: #29231f;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.time-option:hover {
+    background: #f5ebdd;
+    border-color: #b58a4a;
+    color: #98703b;
+}
+
+.time-option.is-selected {
+    background: #b58a4a;
+    border-color: #b58a4a;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   RESPONSIVE PICKERS
+   ========================================================= */
+
+@media (max-width: 520px) {
+
+    .custom-calendar-dropdown,
+    .custom-time-dropdown {
+        width: 100%;
+    }
+
+}
+
+/* =========================================================
+   MOBILE OPTIMIZATION (<= 768px / <= 480px) — DESKTOP SAFE
+========================================================= */
+
+@media (max-width: 768px) {
+    .booking-content,
+    .fnb-content {
+        width: 100% !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        box-sizing: border-box;
+    }
+
+    .booking-section,
+    .booking-layout {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+
+    .booking-summary,
+    .booking-summary-wrapper {
+        position: static !important;
+        width: 100% !important;
+    }
+
+    .schedule-grid,
+    .date-time-grid,
+    .schedule-row {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    .custom-picker-dropdown {
+        width: 100% !important;
+        max-width: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+    }
+
+    .continue-booking-button,
+    .booking-submit-button {
+        width: 100%;
+        min-height: 46px;
+    }
+}
+
+@media (max-width: 480px) {
+    .device-grid,
+    .tv-grid {
+        grid-template-columns: 1fr !important;
+    }
 }

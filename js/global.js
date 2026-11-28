@@ -570,6 +570,141 @@ function initializeBookingProtection() {
 
 /**
  * ============================================
+ * USER MOBILE NAVIGATION DRAWER (<= 768px)
+ * ============================================
+ */
+
+function initializeUserMobileNav() {
+
+    const header =
+        document.querySelector(".dashboard-pelanggan .header");
+
+    const desktopNav =
+        document.querySelector(".dashboard-pelanggan .main-navigation-menu");
+
+    if (!header || !desktopNav) {
+        return;
+    }
+
+    if (header.querySelector(".mobile-menu-toggle")) {
+        return;
+    }
+
+    const toggleButton = document.createElement("button");
+    toggleButton.type = "button";
+    toggleButton.className = "mobile-menu-toggle";
+    toggleButton.setAttribute("aria-label", "Buka menu navigasi");
+    toggleButton.setAttribute("aria-expanded", "false");
+    toggleButton.innerHTML =
+        '<span class="mobile-menu-bar"></span>' +
+        '<span class="mobile-menu-bar"></span>' +
+        '<span class="mobile-menu-bar"></span>';
+
+    header.insertBefore(toggleButton, header.firstChild);
+
+    const overlay = document.createElement("div");
+    overlay.className = "mobile-nav-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+
+    const drawer = document.createElement("aside");
+    drawer.className = "mobile-nav-drawer";
+    drawer.setAttribute("aria-label", "Menu navigasi mobile");
+
+    const brandLogoEl = header.querySelector(".brand-logo");
+    const brandImg = brandLogoEl ? brandLogoEl.querySelector("img") : null;
+    const brandHref = brandLogoEl ? brandLogoEl.getAttribute("href") || "#" : "#";
+
+    const drawerHeader = document.createElement("div");
+    drawerHeader.className = "mobile-nav-drawer-header";
+
+    const drawerBrand = document.createElement("a");
+    drawerBrand.className = "mobile-nav-brand";
+    drawerBrand.href = brandHref;
+    drawerBrand.innerHTML =
+        (brandImg
+            ? '<img src="' + brandImg.getAttribute("src") + '" alt="IB Gaming">'
+            : "") +
+        '<div class="mobile-nav-brand-text">' +
+            '<span class="mobile-nav-brand-name">IB GAMING</span>' +
+            '<span class="mobile-nav-brand-tagline">PLAY · EAT · ENJOY</span>' +
+        '</div>';
+
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "mobile-nav-close";
+    closeButton.setAttribute("aria-label", "Tutup menu navigasi");
+    closeButton.innerHTML = "&times;";
+
+    drawerHeader.appendChild(drawerBrand);
+    drawerHeader.appendChild(closeButton);
+
+    const drawerLinks = document.createElement("nav");
+    drawerLinks.className = "mobile-nav-links";
+
+    const links = desktopNav.querySelectorAll("a");
+    links.forEach(function (link) {
+        const clone = link.cloneNode(true);
+        clone.className = "mobile-nav-link";
+        if (link.getAttribute("aria-current") === "page") {
+            clone.classList.add("is-active");
+            clone.setAttribute("aria-current", "page");
+        }
+        drawerLinks.appendChild(clone);
+    });
+
+    drawer.appendChild(drawerHeader);
+    drawer.appendChild(drawerLinks);
+
+    document.body.appendChild(overlay);
+    document.body.appendChild(drawer);
+
+    function openDrawer() {
+        drawer.classList.add("is-open");
+        overlay.classList.add("is-open");
+        document.body.classList.add("mobile-drawer-open");
+        toggleButton.setAttribute("aria-expanded", "true");
+    }
+
+    function closeDrawer() {
+        drawer.classList.remove("is-open");
+        overlay.classList.remove("is-open");
+        document.body.classList.remove("mobile-drawer-open");
+        toggleButton.setAttribute("aria-expanded", "false");
+    }
+
+    toggleButton.addEventListener("click", function () {
+        if (drawer.classList.contains("is-open")) {
+            closeDrawer();
+        } else {
+            openDrawer();
+        }
+    });
+
+    closeButton.addEventListener("click", closeDrawer);
+    overlay.addEventListener("click", closeDrawer);
+
+    drawerLinks.addEventListener("click", function (event) {
+        if (event.target.closest("a")) {
+            closeDrawer();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+            closeDrawer();
+        }
+    });
+
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 768 && drawer.classList.contains("is-open")) {
+            closeDrawer();
+        }
+    });
+}
+
+
+/**
+ * ============================================
  * DOM READY
  * ============================================
  */
@@ -583,5 +718,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Booking wajib login
     initializeBookingProtection();
+
+    // Navigasi drawer mobile untuk halaman User (<= 768px)
+    initializeUserMobileNav();
 
 });

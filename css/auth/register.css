@@ -1437,3 +1437,30 @@
         font-size: 13px;
     }
 }
+/* =========================================================
+   SMALL MOBILE SAFETY (<= 480px / <= 390px) — DESKTOP SAFE
+========================================================= */
+
+@media screen and (max-width: 480px) {
+    .form-row,
+    .input-row,
+    .name-row,
+    .password-row {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    .form-options,
+    .login-options {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    button[type="submit"],
+    .login-button,
+    .register-button {
+        width: 100%;
+        min-height: 46px;
+    }
+}

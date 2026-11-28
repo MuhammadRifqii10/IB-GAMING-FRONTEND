@@ -288,30 +288,38 @@
             <a
                 href="#"
                 class="pesanan-fnb-tab active"
+                data-filter="all"
                 aria-current="page"
             >
-                Semua Pesanan
+                <span>Semua Pesanan</span>
+                <span class="pesanan-tab-count count-all">0</span>
             </a>
 
             <a
                 href="#"
                 class="pesanan-fnb-tab"
+                data-filter="baru"
             >
-                Baru
+                <span>Baru</span>
+                <span class="pesanan-tab-count count-baru">0</span>
             </a>
 
             <a
                 href="#"
                 class="pesanan-fnb-tab"
+                data-filter="diproses"
             >
-                Diproses
+                <span>Diproses</span>
+                <span class="pesanan-tab-count count-diproses">0</span>
             </a>
 
             <a
                 href="#"
                 class="pesanan-fnb-tab"
+                data-filter="selesai"
             >
-                Selesai
+                <span>Selesai</span>
+                <span class="pesanan-tab-count count-selesai">0</span>
             </a>
 
         </nav>
@@ -791,6 +799,9 @@
 
     </div>
 
+    <script src="../../js/admin/pesanan-fnb.js"></script>
+
+<script src="../../js/admin/admin.js"></script>
 </body>
 
 </html>

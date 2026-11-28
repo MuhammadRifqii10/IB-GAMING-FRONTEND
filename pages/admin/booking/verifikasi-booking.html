@@ -699,6 +699,8 @@
                 <button
                     type="button"
                     class="booking-account-filter active"
+                    data-filter="all"
+                    aria-pressed="true"
                 >
                     Semua
                 </button>
@@ -707,8 +709,10 @@
                 <button
                     type="button"
                     class="booking-account-filter pending"
+                    data-filter="pending"
+                    aria-pressed="false"
                 >
-                    Menunggu Verifikasi
+                    Menunggu
 
                     <span class="booking-account-filter-count">
                         5
@@ -720,6 +724,8 @@
                 <button
                     type="button"
                     class="booking-account-filter approved"
+                    data-filter="approved"
+                    aria-pressed="false"
                 >
                     Disetujui
 
@@ -733,6 +739,8 @@
                 <button
                     type="button"
                     class="booking-account-filter active-booking"
+                    data-filter="active-booking"
+                    aria-pressed="false"
                 >
                     Sedang di Booking
 
@@ -746,6 +754,8 @@
                 <button
                     type="button"
                     class="booking-account-filter late"
+                    data-filter="late"
+                    aria-pressed="false"
                 >
                     Terlambat
 
@@ -759,6 +769,8 @@
                 <button
                     type="button"
                     class="booking-account-filter rejected"
+                    data-filter="rejected"
+                    aria-pressed="false"
                 >
                     Ditolak
 
@@ -772,6 +784,8 @@
                 <button
                     type="button"
                     class="booking-account-filter finished"
+                    data-filter="finished"
+                    aria-pressed="false"
                 >
                     Selesai
 
@@ -1265,5 +1279,8 @@
 
     </div>
 
+    <script src="../../../js/admin/booking/verifikasi-booking.js"></script>
+
+<script src="../../../js/admin/admin.js"></script>
 </body>
 </html>
