@@ -27,6 +27,11 @@
         href="../../css/user/home.css"
     >
 
+    <link
+        rel="stylesheet"
+        href="../../css/user/mobile-app.css"
+    >
+
 </head>
 
 
@@ -336,6 +341,173 @@
 
         </header>
 
+
+
+        <!-- ============================================
+             MOBILE APP HOME (ONLY VISIBLE <= 768px)
+        ============================================= -->
+
+        <div class="mobile-app-only mobile-home-app" id="mobileHomeApp">
+
+            <!-- Greeting -->
+            <section class="m-home-greeting" aria-label="Sapaan pengguna">
+                <div>
+                    <span class="m-greeting-sub">Selamat Datang,</span>
+                    <h1 class="m-greeting-name" id="mobileGreetingName">Kimi Antonelli</h1>
+                </div>
+                <a href="profile.html" class="m-greeting-avatar" aria-label="Profil saya">
+                    <img src="../../assets/Images/Elon.jpg" alt="Profil">
+                </a>
+            </section>
+
+            <!-- Search Bar + Filter -->
+            <section class="m-home-search-row" aria-label="Pencarian layanan">
+                <div class="m-search-box">
+                    <img src="../../assets/Icon/Search.svg" alt="" aria-hidden="true">
+                    <input
+                        type="search"
+                        id="mobileHomeSearchInput"
+                        placeholder="Cari unit PS, makanan, atau layanan..."
+                        aria-label="Cari layanan IB Gaming"
+                    >
+                </div>
+                <button type="button" class="m-filter-btn" id="mobileHomeFilterBtn" aria-label="Filter layanan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="4" y1="6" x2="20" y2="6"></line>
+                        <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+                        <line x1="4" y1="18" x2="20" y2="18"></line>
+                        <circle cx="10" cy="18" r="2" fill="currentColor"></circle>
+                    </svg>
+                </button>
+            </section>
+
+            <!-- Hero Carousel Banner -->
+            <section class="m-hero-carousel" id="mobileHeroCarousel" aria-label="Promo unggulan">
+                <div class="m-hero-track">
+                    <a href="booking/booking-form.html" class="m-hero-slide is-active">
+                        <img src="../../assets/Images/Booking.png" alt="Lounge PlayStation IB Gaming">
+                        <div class="m-hero-overlay">
+                            <span class="m-hero-tag">Play · Eat · Enjoy</span>
+                            <h2>Lounge PlayStation Nyaman &amp; Modern</h2>
+                            <p>Sewa PS3, PS4 &amp; TV HD dengan reservasi cepat.</p>
+                        </div>
+                    </a>
+                    <a href="fnb/pesan-fnb.html" class="m-hero-slide">
+                        <img src="../../assets/Images/FNB.png" alt="Menu Makanan dan Minuman">
+                        <div class="m-hero-overlay">
+                            <span class="m-hero-tag">F&amp;B Favorit</span>
+                            <h2>Teman Main Paling Nikmat</h2>
+                            <p>Pesan Indomie, snack &amp; minuman segar langsung dari HP.</p>
+                        </div>
+                    </a>
+                    <a href="booking/booking-member.html" class="m-hero-slide">
+                        <img src="../../assets/Images/PlayStation.png" alt="Member IB Gaming">
+                        <div class="m-hero-overlay">
+                            <span class="m-hero-tag">Member Eksklusif</span>
+                            <h2>Booking Bawa Pulang Lebih Praktis</h2>
+                            <p>Verifikasi akun sekali untuk kemudahan penyewaan harian.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="m-hero-dots" role="tablist" aria-label="Slide banner">
+                    <button type="button" class="m-hero-dot is-active" data-slide="0" aria-label="Slide 1"></button>
+                    <button type="button" class="m-hero-dot" data-slide="1" aria-label="Slide 2"></button>
+                    <button type="button" class="m-hero-dot" data-slide="2" aria-label="Slide 3"></button>
+                </div>
+            </section>
+
+            <!-- Quick Menu (4 Columns) -->
+            <section class="m-quick-menu" aria-label="Menu cepat">
+                <a href="booking/booking-member.html" class="m-quick-item">
+                    <span class="m-quick-icon">
+                        <img src="../../assets/Icon/Controller Icon.svg" alt="">
+                    </span>
+                    <span class="m-quick-label">Booking PS</span>
+                </a>
+                <a href="fnb/pesan-fnb.html" class="m-quick-item">
+                    <span class="m-quick-icon">
+                        <img src="../../assets/Icon/Food Icon.svg" alt="">
+                    </span>
+                    <span class="m-quick-label">Pesan F&amp;B</span>
+                </a>
+                <a href="#mobileFeaturedSection" class="m-quick-item">
+                    <span class="m-quick-icon">
+                        <img src="../../assets/Icon/Bintang.svg" alt="">
+                    </span>
+                    <span class="m-quick-label">Promo &amp; Event</span>
+                </a>
+                <button type="button" class="m-quick-item" id="mobileQuickMoreBtn">
+                    <span class="m-quick-icon">
+                        <img src="../../assets/Icon/Menu.svg" alt="">
+                    </span>
+                    <span class="m-quick-label">Lainnya</span>
+                </button>
+            </section>
+
+            <!-- Layanan Unggulan -->
+            <section id="mobileFeaturedSection" aria-labelledby="mobileFeaturedTitle">
+                <div class="m-section-head">
+                    <h2 class="m-section-title" id="mobileFeaturedTitle">Layanan Unggulan</h2>
+                    <a href="booking/booking-form.html" class="m-section-link">Lihat Semua</a>
+                </div>
+
+                <div class="m-service-list" id="mobileServiceList">
+                    <a href="booking/booking-form.html" class="m-service-card" data-keywords="booking playstation ps3 ps4 tv sewa konsol">
+                        <div class="m-service-thumb">
+                            <img src="../../assets/Images/PlayStation.png" alt="Booking PlayStation">
+                        </div>
+                        <div class="m-service-body">
+                            <span class="m-service-badge">PlayStation</span>
+                            <h3>Booking PlayStation</h3>
+                            <p>Pilih unit PS3, PS4 &amp; layar TV sesuai jadwal bermainmu.</p>
+                        </div>
+                        <span class="m-service-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </span>
+                    </a>
+
+                    <a href="fnb/pesan-fnb.html" class="m-service-card" data-keywords="pesan fnb makanan minuman indomie pop mie snack kopi">
+                        <div class="m-service-thumb">
+                            <img src="../../assets/Images/Makanan.png" alt="Pesan F&B">
+                        </div>
+                        <div class="m-service-body">
+                            <span class="m-service-badge">Food &amp; Drink</span>
+                            <h3>Pesan F&amp;B</h3>
+                            <p>Nikmati hidangan hangat, snack renyah &amp; minuman segar.</p>
+                        </div>
+                        <span class="m-service-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </span>
+                    </a>
+
+                    <a href="booking/booking-member.html" class="m-service-card" data-keywords="member verifikasi akun pengajuan anggota sewa harian">
+                        <div class="m-service-thumb">
+                            <img src="../../assets/Images/Booking.png" alt="Pengajuan Member">
+                        </div>
+                        <div class="m-service-body">
+                            <span class="m-service-badge">Membership</span>
+                            <h3>Pengajuan Anggota</h3>
+                            <p>Lengkapi data diri &amp; nikmati akses penyewaan unit harian.</p>
+                        </div>
+                        <span class="m-service-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </section>
+
+        </div>
 
 
         <!-- ============================================

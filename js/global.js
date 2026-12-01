@@ -108,8 +108,8 @@ function getAssetPath(asset) {
 
     const path = getPagePath();
 
-    // pages/user/fnb/
-    if (path.includes("/pages/user/fnb/")) {
+    // pages/user/fnb/ or pages/user/booking/
+    if (path.includes("/pages/user/fnb/") || path.includes("/pages/user/booking/")) {
         return "../../../assets/" + asset;
     }
 
@@ -705,6 +705,191 @@ function initializeUserMobileNav() {
 
 /**
  * ============================================
+ * MOBILE APP SHELL (TOPBAR + BOTTOM NAV <= 768px)
+ * ============================================
+ */
+
+function getUserRootPrefix() {
+    const path = getPagePath();
+    if (path.includes("/pages/user/booking/") || path.includes("/pages/user/fnb/")) {
+        return "../";
+    }
+    if (path.includes("/pages/user/")) {
+        return "";
+    }
+    return "pages/user/";
+}
+
+function initializeMobileAppShell() {
+    const wrapper =
+        document.querySelector(".dashboard-pelanggan") ||
+        document.querySelector(".profile-page");
+    if (!wrapper) {
+        return;
+    }
+
+    const path = getPagePath();
+    // Skip landing page (pages/index.html) which has its own mobile landing header
+    if (path.endsWith("/pages/index.html") || path === "/index.html") {
+        return;
+    }
+
+    const userPrefix = getUserRootPrefix();
+    const assetLogo = getAssetPath("Icon/Logo.svg");
+    const assetNotif = getAssetPath("Icon/Notif.svg");
+    const isHomePage = path.endsWith("/pages/user/home.html") || path.endsWith("/home.html");
+    const isBookingSection = path.includes("/pages/user/booking/");
+    const isFnbSection = path.includes("/pages/user/fnb/") || path.endsWith("/cart.html");
+    const isProfileSection = path.endsWith("/profile.html");
+
+    /* 1. Inject Mobile App Topbar:
+          - Beranda:        [☰]  [IB GAMING]  [🔔]
+          - Detail/Subpage: [←]  [IB GAMING]  [🔔]
+          - Akun:           [←]  [   Akun  ]  [  ]
+    */
+    if (!wrapper.querySelector(".mobile-app-topbar")) {
+        const topbar = document.createElement("div");
+        topbar.className = "mobile-app-topbar";
+        topbar.setAttribute("role", "banner");
+
+        let leftControlHtml = "";
+        if (isHomePage) {
+            leftControlHtml =
+                '<button type="button" class="mobile-topbar-btn" id="mobileAppMenuTrigger" aria-label="Buka menu">' +
+                    '<img src="' + getAssetPath("Icon/Menu.svg") + '" alt="">' +
+                '</button>';
+        } else {
+            leftControlHtml =
+                '<button type="button" class="mobile-topbar-btn" id="mobileAppBackTrigger" aria-label="Kembali">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<line x1="19" y1="12" x2="5" y2="12"></line>' +
+                        '<polyline points="12 19 5 12 12 5"></polyline>' +
+                    '</svg>' +
+                '</button>';
+        }
+
+        let centerHtml = "";
+        if (isProfileSection) {
+            centerHtml =
+                '<span class="mobile-topbar-page-title">Akun</span>';
+        } else {
+            centerHtml =
+                '<a href="' + userPrefix + 'home.html" class="mobile-topbar-brand">' +
+                    '<img src="' + assetLogo + '" alt="IB Gaming">' +
+                    '<span class="mobile-topbar-brand-text">' +
+                        '<span class="mobile-topbar-brand-title">IB GAMING</span>' +
+                        '<span class="mobile-topbar-brand-sub">PLAY · EAT · ENJOY</span>' +
+                    '</span>' +
+                '</a>';
+        }
+
+        let rightControlHtml = "";
+        if (isProfileSection) {
+            rightControlHtml = '<span class="mobile-topbar-spacer" aria-hidden="true"></span>';
+        } else {
+            rightControlHtml =
+                '<a href="' + userPrefix + 'notification.html" class="mobile-topbar-btn" aria-label="Notifikasi">' +
+                    '<img src="' + assetNotif + '" alt="">' +
+                '</a>';
+        }
+
+        topbar.innerHTML = leftControlHtml + centerHtml + rightControlHtml;
+        wrapper.insertBefore(topbar, wrapper.firstChild);
+
+        const menuTrigger = topbar.querySelector("#mobileAppMenuTrigger");
+        if (menuTrigger) {
+            menuTrigger.addEventListener("click", function () {
+                const existingToggle = document.querySelector(".mobile-menu-toggle");
+                if (existingToggle) {
+                    existingToggle.click();
+                }
+            });
+        }
+
+        const backTrigger = topbar.querySelector("#mobileAppBackTrigger");
+        if (backTrigger) {
+            const isDirectHomeBackPage =
+                path.endsWith("/pesan-fnb.html") ||
+                path.endsWith("/pembayaran-qris.html") ||
+                path.endsWith("/pesanan-berhasil.html");
+
+            backTrigger.addEventListener("click", function () {
+                if (isDirectHomeBackPage) {
+                    window.location.href = userPrefix + "home.html";
+                    return;
+                }
+
+                const hasSameOriginReferrer =
+                    document.referrer &&
+                    document.referrer.indexOf(window.location.origin) === 0 &&
+                    document.referrer !== window.location.href;
+
+                if (hasSameOriginReferrer && window.history.length > 1) {
+                    window.history.back();
+                } else {
+                    window.location.href = userPrefix + "home.html";
+                }
+            });
+        }
+    }
+
+    /* 2. Inject Fixed Bottom Navigation: Beranda | Booking | F&B | Akun */
+    if (!document.querySelector(".mobile-bottom-nav")) {
+        const bottomNav = document.createElement("nav");
+        bottomNav.className = "mobile-bottom-nav";
+        bottomNav.setAttribute("aria-label", "Navigasi bawah aplikasi");
+
+        bottomNav.innerHTML =
+            '<a href="' + userPrefix + 'home.html" class="mobile-bottom-nav-item' + (isHomePage ? ' is-active' : '') + '">' +
+                '<span class="mobile-bottom-nav-icon">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<path d="M3 10.5L12 3l9 7.5"></path>' +
+                        '<path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>' +
+                    '</svg>' +
+                '</span>' +
+                '<span>Beranda</span>' +
+            '</a>' +
+            '<a href="' + userPrefix + 'booking/booking-member.html" class="mobile-bottom-nav-item' + (isBookingSection ? ' is-active' : '') + '">' +
+                '<span class="mobile-bottom-nav-icon">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<rect x="2" y="6" width="20" height="12" rx="4"></rect>' +
+                        '<line x1="6" y1="12" x2="10" y2="12"></line>' +
+                        '<line x1="8" y1="10" x2="8" y2="14"></line>' +
+                        '<circle cx="15.5" cy="11" r="1" fill="currentColor"></circle>' +
+                        '<circle cx="17.5" cy="13" r="1" fill="currentColor"></circle>' +
+                    '</svg>' +
+                '</span>' +
+                '<span>Booking</span>' +
+            '</a>' +
+            '<a href="' + userPrefix + 'fnb/pesan-fnb.html" class="mobile-bottom-nav-item' + (isFnbSection ? ' is-active' : '') + '">' +
+                '<span class="mobile-bottom-nav-icon">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>' +
+                        '<path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>' +
+                        '<line x1="6" y1="2" x2="6" y2="4"></line>' +
+                        '<line x1="10" y1="2" x2="10" y2="4"></line>' +
+                        '<line x1="14" y1="2" x2="14" y2="4"></line>' +
+                    '</svg>' +
+                '</span>' +
+                '<span>F&amp;B</span>' +
+            '</a>' +
+            '<a href="' + userPrefix + 'profile.html" class="mobile-bottom-nav-item' + (isProfileSection ? ' is-active' : '') + '">' +
+                '<span class="mobile-bottom-nav-icon">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>' +
+                        '<circle cx="12" cy="7" r="4"></circle>' +
+                    '</svg>' +
+                '</span>' +
+                '<span>Akun</span>' +
+            '</a>';
+
+        document.body.appendChild(bottomNav);
+    }
+}
+
+
+/**
+ * ============================================
  * DOM READY
  * ============================================
  */
@@ -721,5 +906,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Navigasi drawer mobile untuk halaman User (<= 768px)
     initializeUserMobileNav();
+
+    // Mobile App Shell (Topbar + Bottom Navigation <= 768px)
+    initializeMobileAppShell();
 
 });

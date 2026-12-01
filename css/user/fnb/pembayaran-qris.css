@@ -1001,23 +1001,26 @@
 }
 
 .qris-back-button {
-    width: 120px;
-    height: 36px;
+    min-width: 170px;
+    height: 42px;
+    padding: 0 18px;
 
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 6px;
 
     border: 1px solid #dcc9af;
-    border-radius: 7px;
+    border-radius: 9px;
 
     background: #fffefa;
 
     color: #b58a4a;
 
     font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
 
     box-sizing: border-box;
 

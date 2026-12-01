@@ -530,6 +530,95 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+        updateMobileCartBar(subtotal);
+
+    }
+
+    /* =========================================================
+       MOBILE APP F&B: CATEGORY FILTER & FLOATING CART BAR
+    ========================================================= */
+
+    const wrapperEl = document.querySelector(".dashboard-pelanggan");
+    if (wrapperEl) {
+        wrapperEl.classList.add("has-fnb-cart-bar");
+    }
+
+    function updateMobileCartBar(subtotalAmount) {
+        const cartCountEl = document.getElementById("mobileFnbCartCount");
+        if (!cartCountEl) {
+            return;
+        }
+
+        let totalQty = 0;
+        orders.forEach(function (order) {
+            totalQty += Number(order.quantity || 0);
+        });
+
+        if (totalQty > 0) {
+            cartCountEl.textContent =
+                totalQty + " Item · " + formatPrice(subtotalAmount);
+        } else {
+            cartCountEl.textContent = "0 Item";
+        }
+    }
+
+    function detectProductCategory(name) {
+        const lower = String(name || "").toLowerCase();
+        if (
+            lower.includes("mineral") ||
+            lower.includes("teh") ||
+            lower.includes("good day") ||
+            lower.includes("kopi") ||
+            lower.includes("es ")
+        ) {
+            return "minuman";
+        }
+        if (
+            lower.includes("kentang") ||
+            lower.includes("nugget") ||
+            lower.includes("sosis") ||
+            lower.includes("snack")
+        ) {
+            return "snack";
+        }
+        return "makanan";
+    }
+
+    const mobileCategoryButtons = document.querySelectorAll(
+        "#mobileFnbCategories .m-fnb-cat-btn"
+    );
+
+    if (mobileCategoryButtons.length) {
+        productCards.forEach(function (card) {
+            const nameEl = card.querySelector(".product-name");
+            if (nameEl && !card.dataset.category) {
+                card.dataset.category = detectProductCategory(nameEl.textContent);
+            }
+        });
+
+        mobileCategoryButtons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const selectedCat = this.getAttribute("data-category") || "all";
+
+                mobileCategoryButtons.forEach(function (b) {
+                    b.classList.toggle("is-active", b === btn);
+                });
+
+                productCards.forEach(function (card) {
+                    const cardCat = card.dataset.category || "makanan";
+                    card.style.display =
+                        selectedCat === "all" || cardCat === selectedCat ? "" : "none";
+                });
+            });
+        });
+    }
+
+    const mobileFnbCartBar = document.getElementById("mobileFnbCartBar");
+    if (mobileFnbCartBar) {
+        mobileFnbCartBar.addEventListener("click", function () {
+            saveOrders();
+            window.location.href = "lanjut-pemesanan.html";
+        });
     }
 
 

@@ -1,0 +1,1132 @@
+/* =========================================================
+   IB GAMING - MOBILE APP DESIGN SYSTEM (USER)
+   - Strictly isolated to @media (max-width: 768px)
+   - Desktop (> 768px) remains 100% untouched
+========================================================= */
+
+.mobile-app-only,
+.mobile-app-topbar,
+.mobile-bottom-nav,
+.mobile-fnb-cart-bar {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    :root {
+        --m-bg: #FCF9F7;
+        --m-surface: #FFFFFF;
+        --m-gold: #B58A4A;
+        --m-gold-dark: #966F36;
+        --m-gold-soft: #F6EFE6;
+        --m-gold-border: #EADBC8;
+        --m-text: #221D1A;
+        --m-muted: #7C736A;
+        --m-border: #EFE7DD;
+        --m-shadow: 0 6px 22px rgba(34, 29, 26, 0.05);
+    }
+
+    html,
+    body {
+        background-color: var(--m-bg) !important;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .dashboard-pelanggan {
+        background-color: var(--m-bg) !important;
+        padding-bottom: 92px;
+        min-height: 100vh;
+    }
+
+    .dashboard-pelanggan.has-fnb-cart-bar {
+        padding-bottom: 158px;
+    }
+
+    .mobile-app-only {
+        display: block;
+    }
+
+    /* Hide desktop header & desktop 4-feature footer on mobile app view */
+    .dashboard-pelanggan > .header,
+    .profile-page > .header,
+    .profile-page > .breadcrumb-container,
+    .profile-page .profile-sidebar {
+        display: none !important;
+    }
+
+    .dashboard-pelanggan > .footer-value,
+    .profile-page > .footer-value {
+        display: none !important;
+    }
+
+    .profile-page {
+        background-color: var(--m-bg) !important;
+        padding-bottom: 92px;
+        min-height: 100vh;
+    }
+
+    .mobile-topbar-page-title {
+        justify-self: center;
+        font-family: var(--font-body);
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--m-text);
+        letter-spacing: -0.2px;
+    }
+
+    .mobile-topbar-spacer {
+        width: 42px;
+        height: 42px;
+        display: block;
+    }
+
+    /* Mobile App Account Page */
+    .mobile-account-app {
+        padding: 18px 18px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        box-sizing: border-box;
+    }
+
+    .m-account-hero {
+        padding: 20px 18px;
+        border-radius: 20px;
+        background: var(--m-surface);
+        border: 1px solid var(--m-border);
+        box-shadow: var(--m-shadow);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+    }
+
+    .m-account-avatar-wrap {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        padding: 3px;
+        border: 2px solid var(--m-gold);
+        margin-bottom: 4px;
+        box-sizing: border-box;
+    }
+
+    .m-account-avatar-wrap img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .m-account-name {
+        font-family: var(--font-body);
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--m-text);
+        line-height: 1.25;
+    }
+
+    .m-account-email {
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: var(--m-muted);
+    }
+
+    .m-account-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .m-account-group-title {
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--m-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        padding-left: 4px;
+    }
+
+    .m-account-card {
+        border-radius: 18px;
+        background: var(--m-surface);
+        border: 1px solid var(--m-border);
+        box-shadow: var(--m-shadow);
+        overflow: hidden;
+    }
+
+    .m-account-row {
+        min-height: 54px;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+        color: var(--m-text);
+        border-bottom: 1px solid #F3ECE3;
+        box-sizing: border-box;
+        transition: background-color 0.15s ease;
+    }
+
+    .m-account-row:last-child {
+        border-bottom: none;
+    }
+
+    .m-account-row:active {
+        background: var(--m-gold-soft);
+    }
+
+    .m-account-row-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        background: var(--m-gold-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .m-account-row-icon img {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+    }
+
+    .m-account-row-label {
+        flex: 1;
+        font-family: var(--font-body);
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--m-text);
+    }
+
+    .m-account-chevron {
+        width: 12px;
+        height: 12px;
+        opacity: 0.55;
+        transform: rotate(-90deg);
+        flex-shrink: 0;
+    }
+
+    .m-account-logout-btn {
+        height: 52px;
+        padding: 0 18px;
+        border-radius: 16px;
+        background: #FDF2F1;
+        border: 1px solid #F4D2CE;
+        color: #C24136;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-family: var(--font-body);
+        font-size: 14.5px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .m-account-logout-btn img {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+    }
+
+    /* Keep desktop profile edit form hidden on mobile until tapped from Akun menu */
+    .profile-page > .profile-content {
+        display: none;
+    }
+
+    .profile-page > .profile-content.m-form-open {
+        display: block;
+        width: 100% !important;
+        padding: 8px 18px 24px !important;
+        box-sizing: border-box;
+    }
+
+    /* Hide desktop Home main container & duplicate heroes when Mobile App view is present */
+    #mobileHomeApp + main.container {
+        display: none !important;
+    }
+
+    .m-venue-showcase + .booking-hero,
+    .m-venue-showcase + .fnb-hero {
+        display: none !important;
+    }
+
+    .booking-content {
+        width: 100% !important;
+        padding: 16px 18px 12px !important;
+        box-sizing: border-box;
+    }
+
+    /* =====================================================
+       1. MOBILE APP HEADER
+       [Menu / Back]   [Logo IB GAMING]   [Notif / Favorite]
+    ===================================================== */
+
+    .mobile-app-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 9980;
+        width: 100%;
+        height: 60px;
+        padding: 0 16px;
+        display: grid;
+        grid-template-columns: 44px 1fr 44px;
+        align-items: center;
+        background: rgba(252, 249, 247, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--m-border);
+        box-sizing: border-box;
+    }
+
+    .mobile-topbar-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        border: 1px solid var(--m-border);
+        background: var(--m-surface);
+        color: var(--m-text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        text-decoration: none;
+        box-shadow: 0 2px 8px rgba(34, 29, 26, 0.03);
+        transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mobile-topbar-btn:active {
+        transform: scale(0.95);
+    }
+
+    .mobile-topbar-btn img,
+    .mobile-topbar-btn svg {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+        display: block;
+    }
+
+    .mobile-topbar-btn.is-favorited {
+        background: #FDF3F2;
+        border-color: #F2C6C2;
+        color: #D64545;
+    }
+
+    .mobile-topbar-brand {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+        justify-self: center;
+        min-width: 0;
+    }
+
+    .mobile-topbar-brand img {
+        width: 28px;
+        height: 28px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    .mobile-topbar-brand-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        line-height: 1;
+    }
+
+    .mobile-topbar-brand-title {
+        font-family: var(--font-heading);
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--m-text);
+        letter-spacing: 0.4px;
+    }
+
+    .mobile-topbar-brand-sub {
+        margin-top: 2px;
+        font-family: var(--font-body);
+        font-size: 6px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: var(--m-gold);
+    }
+
+    /* =====================================================
+       2. FIXED BOTTOM NAVIGATION BAR
+       Beranda | Booking | F&B | Akun
+    ===================================================== */
+
+    .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9985;
+        height: 68px;
+        padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+        background: #FFFFFF;
+        border-top: 1px solid var(--m-border);
+        border-radius: 22px 22px 0 0;
+        box-shadow: 0 -8px 26px rgba(34, 29, 26, 0.07);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+    .mobile-bottom-nav-item {
+        height: 52px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        text-decoration: none;
+        color: #9A9086;
+        font-family: var(--font-body);
+        font-size: 11px;
+        font-weight: 600;
+        border-radius: 14px;
+        transition: color 0.2s ease, background-color 0.2s ease;
+        position: relative;
+    }
+
+    .mobile-bottom-nav-icon {
+        width: 28px;
+        height: 24px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease;
+    }
+
+    .mobile-bottom-nav-icon svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+    }
+
+    .mobile-bottom-nav-item.is-active {
+        color: var(--m-gold);
+        font-weight: 700;
+    }
+
+    .mobile-bottom-nav-item.is-active .mobile-bottom-nav-icon {
+        background: var(--m-gold-soft);
+        width: 44px;
+    }
+
+    /* =====================================================
+       3. MOBILE HOME / BERANDA APP EXPERIENCE
+    ===================================================== */
+
+    .mobile-home-app {
+        padding: 16px 18px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        box-sizing: border-box;
+    }
+
+    /* Greeting */
+    .m-home-greeting {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .m-greeting-sub {
+        display: block;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--m-muted);
+    }
+
+    .m-greeting-name {
+        margin: 2px 0 0;
+        font-family: var(--font-body);
+        font-size: 21px;
+        font-weight: 700;
+        color: var(--m-text);
+        line-height: 1.25;
+        letter-spacing: -0.3px;
+    }
+
+    .m-greeting-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid var(--m-gold-border);
+        flex-shrink: 0;
+        display: block;
+    }
+
+    .m-greeting-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Search Bar + Gold Filter Button */
+    .m-home-search-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .m-search-box {
+        flex: 1;
+        height: 48px;
+        padding: 0 14px;
+        border-radius: 15px;
+        background: var(--m-surface);
+        border: 1px solid var(--m-border);
+        box-shadow: var(--m-shadow);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .m-search-box img {
+        width: 18px;
+        height: 18px;
+        opacity: 0.55;
+        flex-shrink: 0;
+    }
+
+    .m-search-box input {
+        width: 100%;
+        border: none;
+        background: transparent;
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        color: var(--m-text);
+    }
+
+    .m-search-box input::placeholder {
+        color: #A59C92;
+    }
+
+    .m-filter-btn {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        border: none;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #C39859 0%, #A97C3D 100%);
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 16px rgba(181, 138, 74, 0.28);
+        cursor: pointer;
+    }
+
+    .m-filter-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Hero Carousel Banner */
+    .m-hero-carousel {
+        position: relative;
+        width: 100%;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 26px rgba(34, 29, 26, 0.1);
+    }
+
+    .m-hero-track {
+        position: relative;
+        width: 100%;
+        height: 186px;
+    }
+
+    .m-hero-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+    }
+
+    .m-hero-slide.is-active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .m-hero-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .m-hero-overlay {
+        position: absolute;
+        inset: 0;
+        padding: 18px 18px 26px;
+        background: linear-gradient(
+            90deg,
+            rgba(24, 19, 15, 0.84) 0%,
+            rgba(24, 19, 15, 0.52) 58%,
+            rgba(24, 19, 15, 0.12) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 5px;
+    }
+
+    .m-hero-tag {
+        align-self: flex-start;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(181, 138, 74, 0.92);
+        color: #FFFFFF;
+        font-family: var(--font-body);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+    }
+
+    .m-hero-overlay h2 {
+        font-family: var(--font-heading);
+        font-size: 21px;
+        font-weight: 700;
+        color: #FFFFFF;
+        line-height: 1.2;
+        max-width: 240px;
+    }
+
+    .m-hero-overlay p {
+        font-family: var(--font-body);
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.86);
+        max-width: 235px;
+        line-height: 1.4;
+    }
+
+    .m-hero-dots {
+        position: absolute;
+        bottom: 10px;
+        left: 18px;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .m-hero-dot {
+        width: 7px;
+        height: 7px;
+        padding: 0;
+        border: none;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.45);
+        cursor: pointer;
+        transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .m-hero-dot.is-active {
+        width: 20px;
+        background: #E7BA73;
+    }
+
+    /* Quick Menu (4-Column Grid) */
+    .m-quick-menu {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .m-quick-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        background: transparent;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+    }
+
+    .m-quick-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 18px;
+        background: var(--m-surface);
+        border: 1px solid var(--m-gold-border);
+        box-shadow: var(--m-shadow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .m-quick-item:active .m-quick-icon {
+        transform: scale(0.94);
+        background: var(--m-gold-soft);
+    }
+
+    .m-quick-icon img,
+    .m-quick-icon svg {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+    }
+
+    .m-quick-label {
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--m-text);
+        text-align: center;
+        line-height: 1.25;
+    }
+
+    /* Section Header */
+    .m-section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+    }
+
+    .m-section-title {
+        font-family: var(--font-body);
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--m-text);
+        letter-spacing: -0.2px;
+    }
+
+    .m-section-link {
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--m-gold);
+        text-decoration: none;
+    }
+
+    /* Layanan Unggulan Horizontal Service Cards */
+    .m-service-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .m-service-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px;
+        border-radius: 18px;
+        background: var(--m-surface);
+        border: 1px solid var(--m-border);
+        box-shadow: var(--m-shadow);
+        text-decoration: none;
+        transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .m-service-card:active {
+        transform: scale(0.985);
+        border-color: var(--m-gold-border);
+    }
+
+    .m-service-thumb {
+        width: 76px;
+        height: 76px;
+        border-radius: 14px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: var(--m-gold-soft);
+    }
+
+    .m-service-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .m-service-body {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .m-service-badge {
+        font-family: var(--font-body);
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--m-gold);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+    }
+
+    .m-service-body h3 {
+        font-family: var(--font-body);
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--m-text);
+        line-height: 1.25;
+    }
+
+    .m-service-body p {
+        font-family: var(--font-body);
+        font-size: 12px;
+        color: var(--m-muted);
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .m-service-arrow {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--m-gold);
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(181, 138, 74, 0.28);
+    }
+
+    .m-service-arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* =====================================================
+       4. MOBILE VENUE SHOWCASE (BOOKING PS & F&B HEADER)
+       Hero Image + Info Rating Card + Horizontal Unit Scroll
+    ===================================================== */
+
+    .m-venue-showcase {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .m-venue-hero {
+        width: 100%;
+        height: 200px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--m-shadow);
+    }
+
+    .m-venue-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .m-venue-info-card {
+        padding: 16px 18px;
+        border-radius: 20px;
+        background: var(--m-surface);
+        border: 1px solid var(--m-border);
+        box-shadow: var(--m-shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .m-venue-title-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .m-venue-title-row h1,
+    .m-venue-title-row h2 {
+        font-family: var(--font-body);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--m-text);
+        line-height: 1.25;
+    }
+
+    .m-venue-host {
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--m-gold);
+        margin-top: 2px;
+    }
+
+    .m-venue-rating {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #FFF9EE;
+        border: 1px solid #F1DFBE;
+        font-family: var(--font-body);
+        font-size: 12px;
+        font-weight: 700;
+        color: #221D1A;
+        white-space: nowrap;
+    }
+
+    .m-venue-rating .star {
+        color: #E59A24;
+        font-size: 13px;
+    }
+
+    .m-venue-rating .reviews {
+        font-weight: 500;
+        color: var(--m-muted);
+    }
+
+    .m-venue-desc {
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: var(--m-muted);
+        line-height: 1.5;
+    }
+
+    .m-venue-detail-link {
+        align-self: flex-start;
+        margin-top: 2px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--m-gold);
+        text-decoration: none;
+    }
+
+    /* Horizontal Scrolling Unit Cards */
+    .m-unit-scroll {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 2px 2px 8px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .m-unit-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    .m-unit-card {
+        flex: 0 0 168px;
+        scroll-snap-align: start;
+        padding: 12px;
+        border-radius: 18px;
+        background: var(--m-surface);
+        border: 1px solid var(--m-border);
+        box-shadow: var(--m-shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .m-unit-thumb {
+        width: 100%;
+        height: 104px;
+        border-radius: 13px;
+        background: var(--m-gold-soft);
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+    .m-unit-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .m-unit-name {
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--m-text);
+        line-height: 1.25;
+    }
+
+    .m-unit-specs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .m-unit-spec {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 7px;
+        border-radius: 7px;
+        background: #F6F2EC;
+        font-family: var(--font-body);
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #5E554D;
+    }
+
+    .m-unit-spec img {
+        width: 12px;
+        height: 12px;
+        object-fit: contain;
+    }
+
+    .m-unit-price {
+        margin-top: auto;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--m-gold);
+    }
+
+    /* =====================================================
+       5. F&B MOBILE CATEGORY PILLS & FLOATING CART BAR
+    ===================================================== */
+
+    .m-fnb-categories {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 2px 0 6px;
+        margin-bottom: 14px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .m-fnb-categories::-webkit-scrollbar {
+        display: none;
+    }
+
+    .m-fnb-cat-btn {
+        height: 40px;
+        padding: 0 18px;
+        border-radius: 999px;
+        border: 1px solid var(--m-border);
+        background: var(--m-surface);
+        color: var(--m-text);
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .m-fnb-cat-btn.is-active {
+        background: var(--m-gold);
+        border-color: var(--m-gold);
+        color: #FFFFFF;
+        box-shadow: 0 4px 12px rgba(181, 138, 74, 0.25);
+    }
+
+    .mobile-fnb-cart-bar {
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        bottom: 78px;
+        z-index: 9982;
+        height: 54px;
+        padding: 0 18px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #BD9252 0%, #A37739 100%);
+        color: #FFFFFF;
+        box-shadow: 0 10px 26px rgba(163, 119, 57, 0.34);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+    .m-cart-bar-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .m-cart-bar-left svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .m-cart-bar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .m-cart-bar-badge {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.2);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    @media (max-width: 380px) {
+        .mobile-home-app {
+            padding: 14px 14px 10px;
+            gap: 18px;
+        }
+
+        .m-quick-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+        }
+
+        .m-quick-label {
+            font-size: 10.5px;
+        }
+    }
+}

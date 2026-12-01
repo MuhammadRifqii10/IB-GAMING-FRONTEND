@@ -458,12 +458,8 @@ document.addEventListener("DOMContentLoaded", function () {
     ========================================================= */
 
     function setupNavigation() {
-        const queryString = buildQueryString();
-
         if (qrisBackButton) {
-            qrisBackButton.href = queryString
-                ? "metode-pembayaran.html?" + queryString
-                : "metode-pembayaran.html";
+            qrisBackButton.href = "../home.html";
         }
 
         function goToOrderSuccess() {

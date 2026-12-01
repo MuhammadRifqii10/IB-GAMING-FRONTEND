@@ -31,6 +31,11 @@
         href="../../css/user/profile.css"
     >
 
+    <link
+        rel="stylesheet"
+        href="../../css/user/mobile-app.css"
+    >
+
 </head>
 
 
@@ -357,6 +362,86 @@
 
         </header>
 
+
+
+        <!-- ============================================
+             MOBILE APP AKUN VIEW (ONLY VISIBLE <= 768px)
+        ============================================= -->
+
+        <div class="mobile-app-only mobile-account-app" id="mobileAccountApp">
+
+            <!-- Profile Hero -->
+            <section class="m-account-hero" aria-label="Ringkasan profil pengguna">
+                <div class="m-account-avatar-wrap">
+                    <img src="../../assets/Images/Elon.jpg" alt="Foto Profil" id="mobileAccountAvatar">
+                </div>
+                <h1 class="m-account-name" id="mobileAccountName">Kimi Antonelli</h1>
+                <p class="m-account-email" id="mobileAccountEmail">kimi@gmail.com</p>
+            </section>
+
+            <!-- Group 1: Akun Saya -->
+            <section class="m-account-group" aria-labelledby="mAccGroup1">
+                <h2 class="m-account-group-title" id="mAccGroup1">Akun Saya</h2>
+                <div class="m-account-card">
+                    <a href="#profileEditSection" class="m-account-row" onclick="var el=document.querySelector('.profile-content'); if(el){el.classList.add('m-form-open'); el.scrollIntoView({behavior:'smooth'}); return false;}">
+                        <span class="m-account-row-icon"><img src="../../assets/Icon/User-gold.svg" alt=""></span>
+                        <span class="m-account-row-label">Informasi Profil</span>
+                        <img src="../../assets/Icon/Arrow.svg" alt="" class="m-account-chevron">
+                    </a>
+                    <a href="#profileEditSection" class="m-account-row" onclick="var el=document.querySelector('.profile-content'); if(el){el.classList.add('m-form-open'); el.scrollIntoView({behavior:'smooth'}); return false;}">
+                        <span class="m-account-row-icon"><img src="../../assets/Icon/Telpon.svg" alt=""></span>
+                        <span class="m-account-row-label">Nomor Telepon</span>
+                        <img src="../../assets/Icon/Arrow.svg" alt="" class="m-account-chevron">
+                    </a>
+                    <a href="#profileEditSection" class="m-account-row" onclick="var el=document.querySelector('.profile-content'); if(el){el.classList.add('m-form-open'); el.scrollIntoView({behavior:'smooth'}); return false;}">
+                        <span class="m-account-row-icon"><img src="../../assets/Icon/Email.svg" alt=""></span>
+                        <span class="m-account-row-label">Email</span>
+                        <img src="../../assets/Icon/Arrow.svg" alt="" class="m-account-chevron">
+                    </a>
+                </div>
+            </section>
+
+            <!-- Group 2: Pesanan & Booking -->
+            <section class="m-account-group" aria-labelledby="mAccGroup2">
+                <h2 class="m-account-group-title" id="mAccGroup2">Pesanan &amp; Booking</h2>
+                <div class="m-account-card">
+                    <a href="booking/booking-member.html" class="m-account-row">
+                        <span class="m-account-row-icon"><img src="../../assets/Icon/Game.svg" alt=""></span>
+                        <span class="m-account-row-label">Riwayat Booking</span>
+                        <img src="../../assets/Icon/Arrow.svg" alt="" class="m-account-chevron">
+                    </a>
+                    <a href="fnb/pesan-fnb.html" class="m-account-row">
+                        <span class="m-account-row-icon"><img src="../../assets/Icon/Food Icon.svg" alt=""></span>
+                        <span class="m-account-row-label">Riwayat F&amp;B</span>
+                        <img src="../../assets/Icon/Arrow.svg" alt="" class="m-account-chevron">
+                    </a>
+                </div>
+            </section>
+
+            <!-- Group 3: Pengaturan -->
+            <section class="m-account-group" aria-labelledby="mAccGroup3">
+                <h2 class="m-account-group-title" id="mAccGroup3">Pengaturan</h2>
+                <div class="m-account-card">
+                    <a href="notification.html" class="m-account-row">
+                        <span class="m-account-row-icon"><img src="../../assets/Icon/Notif.svg" alt=""></span>
+                        <span class="m-account-row-label">Notifikasi</span>
+                        <img src="../../assets/Icon/Arrow.svg" alt="" class="m-account-chevron">
+                    </a>
+                    <a href="#profileEditSection" class="m-account-row" onclick="var el=document.querySelector('.profile-content'); if(el){el.classList.add('m-form-open'); el.scrollIntoView({behavior:'smooth'}); return false;}">
+                        <span class="m-account-row-icon"><img src="../../assets/Icon/Edit.svg" alt=""></span>
+                        <span class="m-account-row-label">Pengaturan Akun</span>
+                        <img src="../../assets/Icon/Arrow.svg" alt="" class="m-account-chevron">
+                    </a>
+                </div>
+            </section>
+
+            <!-- Logout -->
+            <a href="../index.html" class="m-account-logout-btn" id="mobileAccountLogout">
+                <img src="../../assets/Icon/Logout.svg" alt="">
+                <span>Keluar</span>
+            </a>
+
+        </div>
 
 
         <!-- ============================================

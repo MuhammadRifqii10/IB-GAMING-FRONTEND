@@ -1343,3 +1343,241 @@
     }
 
 }
+
+/* =========================================================
+   MOBILE LANDING PAGE POLISH (<= 768px) — DESKTOP SAFE
+========================================================= */
+
+@media (max-width: 768px) {
+    .dashboard-pelanggan {
+        background: #FCF9F7;
+        overflow-x: hidden;
+    }
+
+    .dashboard-pelanggan .header {
+        height: 64px !important;
+        min-height: 64px !important;
+        padding: 0 16px !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        background: #FFFFFF !important;
+        border-bottom: 1px solid #EFE7DD;
+    }
+
+    .dashboard-pelanggan .brand-logo {
+        order: 1 !important;
+        gap: 8px !important;
+        min-width: 0;
+    }
+
+    .dashboard-pelanggan .link-logo-branding {
+        width: 34px !important;
+        height: 34px !important;
+        flex-shrink: 0;
+    }
+
+    .dashboard-pelanggan .brand-name {
+        font-size: 16px !important;
+        white-space: nowrap;
+    }
+
+    .dashboard-pelanggan .brand-tagline {
+        font-size: 5.5px !important;
+        letter-spacing: 1.3px !important;
+    }
+
+    .dashboard-pelanggan .main-navigation-menu,
+    .dashboard-pelanggan .auth-action-buttons .vector-wrapper {
+        display: none !important;
+    }
+
+    .dashboard-pelanggan .auth-action-buttons {
+        order: 2 !important;
+        margin-left: auto !important;
+        flex-shrink: 0;
+    }
+
+    .dashboard-pelanggan .link-login-staff {
+        width: auto !important;
+        min-width: 0 !important;
+        height: 40px !important;
+        padding: 0 14px !important;
+        border-radius: 12px !important;
+    }
+
+    .dashboard-pelanggan .text-wrapper-2 {
+        font-size: 12.5px !important;
+    }
+
+    .dashboard-pelanggan .container {
+        width: 100% !important;
+        padding: 16px 16px 8px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 18px !important;
+        box-sizing: border-box;
+    }
+
+    /* Clean Mobile Hero */
+    .dashboard-pelanggan .main-content {
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border-radius: 20px !important;
+        overflow: hidden !important;
+        background: #F7EFE5 !important;
+        border: 1px solid #EDE2D4;
+        box-shadow: 0 6px 20px rgba(34, 29, 26, 0.05);
+    }
+
+    .dashboard-pelanggan .main-content::after,
+    .dashboard-pelanggan .rectangle {
+        display: none !important;
+    }
+
+    .dashboard-pelanggan .luxury-playstation {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: 200px !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        order: 1 !important;
+        display: block !important;
+    }
+
+    .dashboard-pelanggan .group-2 {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        order: 2 !important;
+        padding: 20px 18px 22px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        background: #F7EFE5 !important;
+    }
+
+    .dashboard-pelanggan .text-wrapper-7 {
+        order: 1 !important;
+        position: static !important;
+        font-size: 13px !important;
+        color: #9A7036 !important;
+        font-weight: 600 !important;
+    }
+
+    .dashboard-pelanggan .text-wrapper-6 {
+        order: 2 !important;
+        position: static !important;
+        font-size: 34px !important;
+        line-height: 1.08 !important;
+        white-space: normal !important;
+        color: #B58A4A !important;
+    }
+
+    .dashboard-pelanggan .nikmati-pengalaman {
+        order: 3 !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 13.5px !important;
+        line-height: 1.55 !important;
+        color: #6B6259 !important;
+    }
+
+    .dashboard-pelanggan .group-3 {
+        order: 4 !important;
+        position: static !important;
+        margin-top: 4px !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+    }
+
+    /* Clean Mobile Service Cards */
+    .dashboard-pelanggan .main-content-2,
+    .dashboard-pelanggan .main-content-3 {
+        margin-top: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        padding: 16px !important;
+        border-radius: 20px !important;
+        background: #FFFFFF !important;
+        border: 1px solid #EFE7DD !important;
+        box-shadow: 0 6px 20px rgba(34, 29, 26, 0.04) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+
+    .dashboard-pelanggan .main-content-2 .img-2,
+    .dashboard-pelanggan .main-content-3 .img-2 {
+        width: 100% !important;
+        height: 185px !important;
+        object-fit: cover !important;
+        border-radius: 14px !important;
+        margin: 0 0 4px !important;
+        order: 1 !important;
+    }
+
+    .dashboard-pelanggan .main-content-2 .text-wrapper-8,
+    .dashboard-pelanggan .main-content-3 .text-wrapper-8 {
+        order: 2 !important;
+        padding-left: 0 !important;
+        font-size: 21px !important;
+        color: #221D1A !important;
+    }
+
+    .dashboard-pelanggan .main-content-2 .p,
+    .dashboard-pelanggan .main-content-3 .p {
+        order: 3 !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        margin: 0 !important;
+        font-size: 13.5px !important;
+        line-height: 1.5 !important;
+        color: #7C736A !important;
+    }
+
+    .dashboard-pelanggan .main-content-2 ul,
+    .dashboard-pelanggan .main-content-3 ul {
+        order: 4 !important;
+        padding-left: 0 !important;
+        margin: 2px 0 4px !important;
+        gap: 8px !important;
+    }
+
+    .dashboard-pelanggan .text-wrapper-9,
+    .dashboard-pelanggan .text-wrapper-10,
+    .dashboard-pelanggan .text-wrapper-11 {
+        font-size: 13px !important;
+    }
+
+    .dashboard-pelanggan .img-wrapper {
+        order: 5 !important;
+        width: 44px !important;
+        height: 44px !important;
+        margin-left: auto !important;
+    }
+
+    .dashboard-pelanggan .footer-value {
+        width: calc(100% - 32px) !important;
+        margin: 28px auto 0 !important;
+        padding: 20px 0 28px !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 14px !important;
+    }
+}
+
+@media (max-width: 420px) {
+    .dashboard-pelanggan .footer-value {
+        grid-template-columns: 1fr !important;
+    }
+}

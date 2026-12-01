@@ -1321,3 +1321,141 @@
 
     transform: translateY(-1px);
 }
+/* Hide Plus.svg icon on Desktop (Desktop keeps "Tambah" text) */
+.add-product-plus-icon {
+    display: none;
+}
+
+/* =========================================================
+   MOBILE APP FOOD ORDERING LAYOUT (<= 768px) — DESKTOP SAFE
+========================================================= */
+
+@media (max-width: 768px) {
+    .fnb-content {
+        width: 100% !important;
+        padding: 16px 18px 16px !important;
+        margin: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .fnb-order-section {
+        display: block !important;
+        margin-top: 4px !important;
+    }
+
+    /* Hide desktop right-hand order sidebar on mobile (replaced by floating Cart Bar) */
+    .fnb-order-summary {
+        display: none !important;
+    }
+
+    /* 1-Column Horizontal Product Cards */
+    .fnb-products {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    .fnb-product-card {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 14px !important;
+        padding: 12px !important;
+        border-radius: 18px !important;
+        border: 1px solid #EFE7DD !important;
+        background: #FFFFFF !important;
+        box-shadow: 0 6px 20px rgba(34, 29, 26, 0.04) !important;
+    }
+
+    .fnb-product-card .product-image-wrapper {
+        width: 76px !important;
+        height: 76px !important;
+        flex-shrink: 0 !important;
+        border-radius: 14px !important;
+        overflow: hidden !important;
+        background: #F6EFE6 !important;
+    }
+
+    .fnb-product-card .product-image {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    .fnb-product-card .product-info {
+        flex: 1 !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 44px !important;
+        grid-template-rows: auto auto !important;
+        align-items: center !important;
+        column-gap: 10px !important;
+        row-gap: 4px !important;
+    }
+
+    .fnb-product-card .product-name {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        margin: 0 !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        color: #221D1A !important;
+        line-height: 1.3 !important;
+    }
+
+    .fnb-product-card .product-price {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        margin: 0 !important;
+        font-size: 13.5px !important;
+        font-weight: 700 !important;
+        color: #B58A4A !important;
+    }
+
+    /* Gold Circular [Plus.svg] Button */
+    .fnb-product-card .add-product-button {
+        grid-column: 2 !important;
+        grid-row: 1 / span 2 !important;
+        width: 42px !important;
+        height: 42px !important;
+        min-height: 42px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 50% !important;
+        border: none !important;
+        background: #B58A4A !important;
+        color: #FFFFFF !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-shadow: 0 4px 12px rgba(181, 138, 74, 0.28) !important;
+        position: relative;
+    }
+
+    .fnb-product-card .add-product-button span {
+        display: none !important;
+    }
+
+    .fnb-product-card .add-product-button .add-product-plus-icon {
+        display: block !important;
+        width: 18px !important;
+        height: 18px !important;
+        object-fit: contain !important;
+        filter: brightness(0) invert(1) !important;
+        pointer-events: none;
+    }
+
+    /* Bottom-Sheet Style Product Detail Modal on Mobile */
+    .product-detail-overlay.active {
+        align-items: flex-end !important;
+        padding: 0 !important;
+    }
+
+    .product-detail-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 24px 24px 0 0 !important;
+        margin: 0 !important;
+    }
+}
