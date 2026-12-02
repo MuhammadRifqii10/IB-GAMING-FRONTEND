@@ -1345,239 +1345,210 @@
 }
 
 /* =========================================================
-   MOBILE LANDING PAGE POLISH (<= 768px) — DESKTOP SAFE
+   INDEX MOBILE OVERRIDES (REUSES css/user/mobile-app.css)
+   Desktop (> 768px) remains 100% untouched
 ========================================================= */
 
+.mobile-nav-overlay,
+.mobile-nav-drawer {
+    display: none;
+}
+
 @media (max-width: 768px) {
-    .dashboard-pelanggan {
-        background: #FCF9F7;
-        overflow-x: hidden;
+    .dashboard-pelanggan > main.container {
+        display: none !important;
     }
 
-    .dashboard-pelanggan .header {
-        height: 64px !important;
-        min-height: 64px !important;
-        padding: 0 16px !important;
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 10px !important;
-        background: #FFFFFF !important;
-        border-bottom: 1px solid #EFE7DD;
+    .mobile-app-topbar.index-mobile-topbar {
+        grid-template-columns: 42px 1fr auto !important;
+        gap: 8px;
     }
 
-    .dashboard-pelanggan .brand-logo {
-        order: 1 !important;
-        gap: 8px !important;
-        min-width: 0;
-    }
-
-    .dashboard-pelanggan .link-logo-branding {
-        width: 34px !important;
-        height: 34px !important;
-        flex-shrink: 0;
-    }
-
-    .dashboard-pelanggan .brand-name {
-        font-size: 16px !important;
+    .index-topbar-login-btn {
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 11px;
+        background: #B58A4A;
+        color: #FFFFFF;
+        font-family: var(--font-body);
+        font-size: 11.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         white-space: nowrap;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(181, 138, 74, 0.24);
     }
 
-    .dashboard-pelanggan .brand-tagline {
-        font-size: 5.5px !important;
-        letter-spacing: 1.3px !important;
+    /* Slide-over drawer (same styling as home.html) */
+    .mobile-nav-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 10050;
+        background: rgba(41, 35, 31, 0.45);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        pointer-events: none;
+        display: block;
+        transition: opacity 0.25s ease;
     }
 
-    .dashboard-pelanggan .main-navigation-menu,
-    .dashboard-pelanggan .auth-action-buttons .vector-wrapper {
-        display: none !important;
+    .mobile-nav-overlay.is-open {
+        opacity: 1;
+        pointer-events: auto;
     }
 
-    .dashboard-pelanggan .auth-action-buttons {
-        order: 2 !important;
-        margin-left: auto !important;
+    .mobile-nav-drawer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 10060;
+        width: 280px;
+        max-width: 82vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: #f7f1e8;
+        border-right: 1px solid #e5dcd0;
+        box-shadow: 10px 0 30px rgba(41, 35, 31, 0.16);
+        transform: translateX(-100%);
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-y: auto;
+    }
+
+    .mobile-nav-drawer.is-open {
+        transform: translateX(0);
+    }
+
+    .mobile-nav-drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 16px 16px 14px;
+        background: #ffffff;
+        border-bottom: 1px solid #e5dcd0;
+    }
+
+    .mobile-nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    .mobile-nav-brand img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+    }
+
+    .mobile-nav-brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .mobile-nav-brand-name {
+        color: #29231f;
+        font-family: var(--font-heading);
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .mobile-nav-brand-tagline {
+        color: #b58a4a;
+        font-family: var(--font-body);
+        font-size: 6px;
+        font-weight: 600;
+        letter-spacing: 1.4px;
+        line-height: 1;
+    }
+
+    .mobile-nav-close {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e5dcd0;
+        border-radius: 9px;
+        background: #fffefa;
+        cursor: pointer;
+    }
+
+    .mobile-nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 16px 14px;
+    }
+
+    .mobile-nav-link {
+        min-height: 46px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 14px;
+        border-radius: 10px;
+        color: #5b5249;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .mobile-nav-link img {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
         flex-shrink: 0;
     }
 
-    .dashboard-pelanggan .link-login-staff {
-        width: auto !important;
-        min-width: 0 !important;
-        height: 40px !important;
-        padding: 0 14px !important;
-        border-radius: 12px !important;
-    }
-
-    .dashboard-pelanggan .text-wrapper-2 {
-        font-size: 12.5px !important;
-    }
-
-    .dashboard-pelanggan .container {
-        width: 100% !important;
-        padding: 16px 16px 8px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 18px !important;
-        box-sizing: border-box;
-    }
-
-    /* Clean Mobile Hero */
-    .dashboard-pelanggan .main-content {
-        width: 100% !important;
-        height: auto !important;
-        min-height: auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-        border-radius: 20px !important;
-        overflow: hidden !important;
-        background: #F7EFE5 !important;
-        border: 1px solid #EDE2D4;
-        box-shadow: 0 6px 20px rgba(34, 29, 26, 0.05);
-    }
-
-    .dashboard-pelanggan .main-content::after,
-    .dashboard-pelanggan .rectangle {
-        display: none !important;
-    }
-
-    .dashboard-pelanggan .luxury-playstation {
-        position: relative !important;
-        inset: auto !important;
-        width: 100% !important;
-        height: 200px !important;
-        object-fit: cover !important;
-        object-position: center !important;
-        order: 1 !important;
-        display: block !important;
-    }
-
-    .dashboard-pelanggan .group-2 {
-        position: relative !important;
-        inset: auto !important;
-        width: 100% !important;
-        height: auto !important;
-        order: 2 !important;
-        padding: 20px 18px 22px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 8px !important;
-        background: #F7EFE5 !important;
-    }
-
-    .dashboard-pelanggan .text-wrapper-7 {
-        order: 1 !important;
-        position: static !important;
-        font-size: 13px !important;
-        color: #9A7036 !important;
-        font-weight: 600 !important;
-    }
-
-    .dashboard-pelanggan .text-wrapper-6 {
-        order: 2 !important;
-        position: static !important;
-        font-size: 34px !important;
-        line-height: 1.08 !important;
-        white-space: normal !important;
-        color: #B58A4A !important;
-    }
-
-    .dashboard-pelanggan .nikmati-pengalaman {
-        order: 3 !important;
-        position: static !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        font-size: 13.5px !important;
-        line-height: 1.55 !important;
-        color: #6B6259 !important;
-    }
-
-    .dashboard-pelanggan .group-3 {
-        order: 4 !important;
-        position: static !important;
-        margin-top: 4px !important;
-        display: flex !important;
-        align-items: center !important;
-        gap: 10px !important;
-    }
-
-    /* Clean Mobile Service Cards */
-    .dashboard-pelanggan .main-content-2,
-    .dashboard-pelanggan .main-content-3 {
-        margin-top: 0 !important;
-        width: 100% !important;
-        height: auto !important;
-        min-height: auto !important;
-        padding: 16px !important;
-        border-radius: 20px !important;
-        background: #FFFFFF !important;
-        border: 1px solid #EFE7DD !important;
-        box-shadow: 0 6px 20px rgba(34, 29, 26, 0.04) !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 10px !important;
-    }
-
-    .dashboard-pelanggan .main-content-2 .img-2,
-    .dashboard-pelanggan .main-content-3 .img-2 {
-        width: 100% !important;
-        height: 185px !important;
-        object-fit: cover !important;
-        border-radius: 14px !important;
-        margin: 0 0 4px !important;
-        order: 1 !important;
-    }
-
-    .dashboard-pelanggan .main-content-2 .text-wrapper-8,
-    .dashboard-pelanggan .main-content-3 .text-wrapper-8 {
-        order: 2 !important;
-        padding-left: 0 !important;
-        font-size: 21px !important;
-        color: #221D1A !important;
-    }
-
-    .dashboard-pelanggan .main-content-2 .p,
-    .dashboard-pelanggan .main-content-3 .p {
-        order: 3 !important;
-        width: 100% !important;
-        padding-left: 0 !important;
-        margin: 0 !important;
-        font-size: 13.5px !important;
-        line-height: 1.5 !important;
-        color: #7C736A !important;
-    }
-
-    .dashboard-pelanggan .main-content-2 ul,
-    .dashboard-pelanggan .main-content-3 ul {
-        order: 4 !important;
-        padding-left: 0 !important;
-        margin: 2px 0 4px !important;
-        gap: 8px !important;
-    }
-
-    .dashboard-pelanggan .text-wrapper-9,
-    .dashboard-pelanggan .text-wrapper-10,
-    .dashboard-pelanggan .text-wrapper-11 {
-        font-size: 13px !important;
-    }
-
-    .dashboard-pelanggan .img-wrapper {
-        order: 5 !important;
-        width: 44px !important;
-        height: 44px !important;
-        margin-left: auto !important;
-    }
-
-    .dashboard-pelanggan .footer-value {
-        width: calc(100% - 32px) !important;
-        margin: 28px auto 0 !important;
-        padding: 20px 0 28px !important;
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 14px !important;
+    .mobile-nav-link.is-active {
+        background: #eadbc7;
+        color: #986b32;
+        font-weight: 600;
     }
 }
 
-@media (max-width: 420px) {
-    .dashboard-pelanggan .footer-value {
-        grid-template-columns: 1fr !important;
+/* =========================================================
+   DESKTOP-ONLY FIX: BOOKING PLAYSTATION CARD PROPORTIONS
+   Does NOT touch mobile (<= 768px) or Pesan FNB card
+========================================================= */
+
+@media (min-width: 769px) {
+    .dashboard-pelanggan .main-content-2 {
+        align-content: center;
+    }
+
+    .dashboard-pelanggan .main-content-2 .img-2 {
+        height: 190px;
+        max-height: 190px;
+        align-self: center;
+        object-fit: cover;
+    }
+
+    .dashboard-pelanggan .main-content-2 .text-wrapper-8 {
+        font-size: clamp(19px, 1.6vw, 24px);
+        line-height: 1.15;
+        white-space: nowrap;
+        margin-bottom: 6px;
+    }
+
+    .dashboard-pelanggan .main-content-2 .p {
+        margin-bottom: 9px;
+        line-height: 1.35;
+    }
+
+    .dashboard-pelanggan .main-content-2 ul {
+        margin-bottom: 10px;
+        gap: 5px;
+    }
+
+    .dashboard-pelanggan .main-content-2 .img-wrapper {
+        align-self: start;
     }
 }

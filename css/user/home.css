@@ -1949,3 +1949,42 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================================
+   DESKTOP-ONLY FIX: BOOKING PLAYSTATION CARD PROPORTIONS
+   Does NOT touch mobile (<= 768px) or Pesan FNB card
+========================================================= */
+
+@media (min-width: 769px) {
+    .dashboard-pelanggan .main-content-2 {
+        align-content: center;
+    }
+
+    .dashboard-pelanggan .main-content-2 .img-2 {
+        height: 190px;
+        max-height: 190px;
+        align-self: center;
+        object-fit: cover;
+    }
+
+    .dashboard-pelanggan .main-content-2 .text-wrapper-8 {
+        font-size: clamp(19px, 1.6vw, 24px);
+        line-height: 1.15;
+        white-space: nowrap;
+        margin-bottom: 6px;
+    }
+
+    .dashboard-pelanggan .main-content-2 .p {
+        margin-bottom: 9px;
+        line-height: 1.35;
+    }
+
+    .dashboard-pelanggan .main-content-2 ul {
+        margin-bottom: 10px;
+        gap: 5px;
+    }
+
+    .dashboard-pelanggan .main-content-2 .img-wrapper {
+        align-self: start;
+    }
+}
